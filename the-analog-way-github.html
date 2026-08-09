@@ -1,178 +1,305 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Analog Way - European & Indian IC Research Navigator</title>
+    <title>The Analog Way | Research & Education Navigator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         :root {
-            --bg-dark: #121212;
-            --bg-card: #1e1e1e;
-            --text-main: #f0f0f0;
-            --text-muted: #a0a0a0;
-            --accent-copper: #c86b3c;
-            --accent-slate: #4a5d6e;
-            --border-color: #333333;
+            --bg-main: #fdfcf8;
+            --accent-copper: #b87333;
+            --text-slate: #2d3748;
+            --card-white: #ffffff;
         }
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            margin: 0;
-            padding: 0;
-            line-height: 1.6;
+            background-color: var(--bg-main);
+            color: var(--text-slate);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
-        header {
-            background-color: var(--bg-card);
-            padding: 2rem;
-            text-align: center;
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(184, 115, 51, 0.1);
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover {
+            color: var(--accent-copper);
             border-bottom: 2px solid var(--accent-copper);
-        }
-        h1 { margin: 0; font-size: 2.5rem; color: var(--accent-copper); }
-        h2 { color: var(--text-main); border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; }
-        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
-        
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
-        .card { background-color: var(--bg-card); padding: 1.5rem; border-radius: 8px; border: 1px solid var(--border-color); }
-        
-        table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.9rem; }
-        th, td { padding: 12px; text-align: left; border-bottom: 1px solid var(--border-color); }
-        th { background-color: var(--accent-slate); color: white; }
-        tr:hover { background-color: #2a2a2a; }
-        
-        .chart-container { position: relative; height: 400px; width: 100%; margin-top: 2rem; }
-        
-        .badge { display: inline-block; padding: 0.2rem 0.5rem; background-color: var(--accent-copper); color: white; border-radius: 4px; font-size: 0.8rem; margin-right: 0.5rem;}
-        
-        @media (max-width: 768px) {
-            .grid-2 { grid-template-columns: 1fr; }
         }
     </style>
 </head>
-<body>
+<body class="antialiased">
 
-<header>
-    <h1>The Analog Way</h1>
-    <p>Strategic Navigator for Elite Analog, Mixed-Signal & RFIC Higher Studies</p>
-</header>
-
-<div class="container">
-    <section id="faculty">
-        <h2>Global Faculty Impact Explorer (The "Chip Olympics" Metrics)</h2>
-        <p>A quantitative breakdown of premier researchers across Europe and India based on their publications in the field's top venues (ISSCC, JSSC, CICC). <em>Note: Publication counts are conservative baseline estimates from academic databases.</em></p>
-        
-        <div class="chart-container">
-            <canvas id="facultyChart"></canvas>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-card shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-[#b87333] rounded flex items-center justify-center text-white font-bold">~</div>
+                    <span class="text-xl font-bold tracking-tight text-slate-800 uppercase text-sm">The Analog Way</span>
+                </div>
+                <div class="hidden md:flex space-x-8 text-xs font-semibold uppercase tracking-widest">
+                    <a href="#frontiers" class="nav-link">Frontiers</a>
+                    <a href="#faculty" class="nav-link">Faculty</a>
+                    <a href="#universities" class="nav-link">Universities</a>
+                    <a href="#strategy" class="nav-link">Strategy</a>
+                </div>
+            </div>
         </div>
+    </nav>
 
-        <div class="card" style="margin-top: 2rem;">
-            <h3>Exhaustive Faculty Directory (Europe & India)</h3>
-            <div style="overflow-x:auto;">
-                <table>
-                    <thead>
+    <!-- Hero Section -->
+    <header class="pt-32 pb-16 px-4">
+        <div class="max-w-5xl mx-auto text-center">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6 leading-tight">
+                Navigating <span class="text-[#b87333]">The Analog Way</span>
+            </h1>
+            <p class="text-lg text-slate-600 max-w-3xl mx-auto mb-10">
+                A strategic data-navigator for the European Analog, RF, and Mixed-Signal Integrated Circuit research landscape.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <button onclick="document.getElementById('universities').scrollIntoView()" class="px-8 py-3 bg-[#b87333] text-white font-bold rounded-lg shadow-lg hover:bg-[#a05a22] transition">Institutional Comparison</button>
+                <button onclick="document.getElementById('faculty').scrollIntoView()" class="px-8 py-3 bg-white border-2 border-slate-200 text-slate-700 font-bold rounded-lg hover:border-[#b87333] transition">Faculty Metrics</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section: Research Frontiers -->
+    <section id="frontiers" class="py-20 bg-white bg-opacity-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">Research Frontiers</h2>
+                <p class="text-slate-600 max-w-4xl">
+                    The path to high-impact IC design starts with identifying the most promising research domains. Europe dominates the "physical layer" of the semiconductor stack.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="p-8 rounded-2xl bg-white border border-slate-100 shadow-sm hover:shadow-md transition">
+                    <div class="text-3xl mb-4">📡</div>
+                    <h3 class="text-xl font-bold mb-2">mm-Wave & sub-THz</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">Pioneering the 6G frontier and high-resolution automotive radar systems.</p>
+                </div>
+                <div class="p-8 rounded-2xl bg-white border border-slate-100 shadow-sm hover:shadow-md transition">
+                    <div class="text-3xl mb-4">❄️</div>
+                    <h3 class="text-xl font-bold mb-2">Cryo-CMOS</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">Developing control electronics for quantum computer scalability at 4K.</p>
+                </div>
+                <div class="p-8 rounded-2xl bg-white border border-slate-100 shadow-sm hover:shadow-md transition">
+                    <div class="text-3xl mb-4">🏥</div>
+                    <h3 class="text-xl font-bold mb-2">Bio-Interfaces</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">Ultra-low-power sensing for implantable neural and medical interfaces.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Faculty Explorer -->
+    <section id="faculty" class="py-20">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="mb-12 text-center">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">The Bibliometric Leaderboard</h2>
+                <p class="text-slate-600 max-w-3xl mx-auto">
+                    A quantitative look at the "Titans" of European IC design based on ISSCC and JSSC publications.
+                </p>
+            </div>
+
+            <div class="bg-white p-6 rounded-3xl shadow-xl mb-12">
+                <div class="flex flex-col md:flex-row gap-8 items-center">
+                    <div class="w-full md:w-1/2">
+                        <div class="chart-container">
+                            <canvas id="facultyChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2">
+                        <div id="facultyDetails" class="space-y-4">
+                            <h4 class="text-2xl font-bold text-[#b87333]" id="f-name">Select a Professor</h4>
+                            <p class="text-slate-600 italic" id="f-uni">Click a bar in the chart for details</p>
+                            <div class="grid grid-cols-2 gap-4 mt-6">
+                                <div class="bg-slate-50 p-4 rounded-xl">
+                                    <span class="block text-xs uppercase text-slate-400 font-bold mb-1">h-index</span>
+                                    <span class="text-xl font-bold" id="f-h">--</span>
+                                </div>
+                                <div class="bg-slate-50 p-4 rounded-xl">
+                                    <span class="block text-xs uppercase text-slate-400 font-bold mb-1">Domain</span>
+                                    <span class="text-sm font-bold" id="f-domain">--</span>
+                                </div>
+                            </div>
+                            <p class="text-sm text-slate-500 mt-4 leading-relaxed" id="f-desc">
+                                Research in top-tier venues requires physical silicon validation, the gold standard of circuit research.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: University Comparison -->
+    <section id="universities" class="py-20 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold mb-4">The European Triumvirate</h2>
+                <p class="text-slate-400 max-w-4xl">
+                    Comparing the administrative and financial hurdles of the top schools for Analog design.
+                </p>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-700">
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-slate-800 text-xs uppercase tracking-widest text-slate-400">
                         <tr>
-                            <th>Professor</th>
-                            <th>Institution</th>
-                            <th>Region</th>
-                            <th>Specialization</th>
-                            <th>h-index</th>
-                            <th>JSSC Count</th>
+                            <th class="p-4 border-b border-slate-700">Metric</th>
+                            <th class="p-4 border-b border-slate-700 text-[#b87333]">TU Delft (NL)</th>
+                            <th class="p-4 border-b border-slate-700 text-[#b87333]">KU Leuven (BE)</th>
+                            <th class="p-4 border-b border-slate-700 text-[#b87333]">ETH Zurich (CH)</th>
+                            <th class="p-4 border-b border-slate-700 text-[#b87333]">EPFL (CH)</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr><td>Robert B. Staszewski</td><td>UCD</td><td>Ireland</td><td>ADPLL, Time-Domain RF, Cryo-CMOS</td><td>71</td><td>140+</td></tr>
-                        <tr><td>Georges Gielen</td><td>KU Leuven</td><td>Belgium</td><td>Analog EDA, Data Converters</td><td>72</td><td>40+</td></tr>
-                        <tr><td>Kofi Makinwa</td><td>TU Delft</td><td>Netherlands</td><td>Smart Temp Sensors, Precision Analog</td><td>67</td><td>50+</td></tr>
-                        <tr><td>Andrea Mazzanti</td><td>Univ. Pavia</td><td>Italy</td><td>Series-Resonant VCOs, High-Speed RF</td><td>42</td><td>32</td></tr>
-                        <tr><td>Christian Enz</td><td>EPFL</td><td>Switzerland</td><td>Low-power RF, EKV Model, Cryo-CMOS</td><td>60+</td><td>30+</td></tr>
-                        <tr><td>Hua Wang</td><td>ETH Zurich</td><td>Switzerland</td><td>mm-Wave, THz, Photonic ICs</td><td>55+</td><td>40+</td></tr>
-                        <tr><td>Pietro Andreani</td><td>Lund Univ.</td><td>Sweden</td><td>RF CMOS, Class-C / Push-Pull VCOs</td><td>45+</td><td>35+</td></tr>
-                        <tr><td>Patrick Reynaert</td><td>KU Leuven</td><td>Belgium</td><td>RF, mm-Wave, THz, PAs</td><td>50+</td><td>30+</td></tr>
-                        <tr><td>Andrea Baschirotto</td><td>Milano-Bicocca</td><td>Italy</td><td>Data Converters, Time-to-Digital</td><td>59</td><td>25+</td></tr>
-                        <tr><td>Saurabh Saxena</td><td>IIT Madras</td><td>India</td><td>Serial Links, PLLs, Clock Multipliers</td><td>15+</td><td>10+</td></tr>
-                        <tr><td>Qadeer Ahmad Khan</td><td>IIT Madras</td><td>India</td><td>Power Management, LDOs</td><td>20+</td><td>Multiple</td></tr>
-                        <tr><td>Sankaran Aniruddhan</td><td>IIT Madras</td><td>India</td><td>5G RF Front-Ends, Phased Arrays</td><td>15+</td><td>Multiple</td></tr>
+                    <tbody class="text-sm">
+                        <tr class="hover:bg-slate-800">
+                            <td class="p-4 border-b border-slate-700 font-bold">Min. CGPA (10 Scale)</td>
+                            <td class="p-4 border-b border-slate-700">7.5+ (Strict)</td>
+                            <td class="p-4 border-b border-slate-700">8.0+ Recommended</td>
+                            <td class="p-4 border-b border-slate-700">8.0+ (IIT/NIT Bias)</td>
+                            <td class="p-4 border-b border-slate-700">8.0+ Top Tier</td>
+                        </tr>
+                        <tr class="hover:bg-slate-800">
+                            <td class="p-4 border-b border-slate-700 font-bold">GRE Requirement</td>
+                            <td class="p-4 border-b border-slate-700">Optional</td>
+                            <td class="p-4 border-b border-slate-700">Recommended</td>
+                            <td class="p-4 border-b border-slate-700">Required (320+)</td>
+                            <td class="p-4 border-b border-slate-700">Required (320+)</td>
+                        </tr>
+                        <tr class="hover:bg-slate-800">
+                            <td class="p-4 border-b border-slate-700 font-bold">Tuition (2 yrs)</td>
+                            <td class="p-4 border-b border-slate-700">~₹44 Lakhs</td>
+                            <td class="p-4 border-b border-slate-700">~₹14 Lakhs</td>
+                            <td class="p-4 border-b border-slate-700">~₹8.3 Lakhs</td>
+                            <td class="p-4 border-b border-slate-700">~₹8.3 Lakhs</td>
+                        </tr>
+                        <tr class="hover:bg-slate-800 bg-slate-800/50">
+                            <td class="p-4 border-b border-slate-700 font-bold">Total Cost (₹)</td>
+                            <td class="p-4 border-b border-slate-700 font-bold text-red-400">~75 Lakhs</td>
+                            <td class="p-4 border-b border-slate-700 font-bold text-green-400">~32 Lakhs</td>
+                            <td class="p-4 border-b border-slate-700 font-bold">~60 Lakhs</td>
+                            <td class="p-4 border-b border-slate-700 font-bold">~56 Lakhs</td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
         </div>
     </section>
 
-    <section id="admissions" style="margin-top: 3rem;">
-        <h2>European MS Program Logistics (For Indian Applicants)</h2>
-        <div class="grid-2">
-            <div class="card">
-                <h3>TU Delft (Netherlands)</h3>
-                <span class="badge">Match/Reach</span>
-                <p><strong>Tuition (2 yrs):</strong> ~₹44.04 Lakhs</p>
-                <p><strong>Living Cost:</strong> ~₹30.5 Lakhs</p>
-                <p><strong>Visa Process:</strong> Extremely fast (4-6 weeks), handled internally.</p>
-                <p><strong>Hurdle:</strong> Requires massive upfront liquid capital (full tuition + 1 yr living) transferred to university before visa issuance.</p>
+    <!-- Section: Career Strategy -->
+    <section id="strategy" class="py-20">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="mb-12 text-center">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">Strategic Decision Framework</h2>
+                <p class="text-slate-600 max-w-3xl mx-auto">
+                    In the Analog world, the line between academia and industry is beautifully blurred.
+                </p>
             </div>
-            <div class="card">
-                <h3>KU Leuven (Belgium)</h3>
-                <span class="badge">Match/Safety</span>
-                <p><strong>Tuition (2 yrs):</strong> ~₹12-14 Lakhs</p>
-                <p><strong>Living Cost:</strong> ~₹18-20 Lakhs</p>
-                <p><strong>Visa Process:</strong> Fast (15-30 days).</p>
-                <p><strong>Hurdle:</strong> Heavy focus on foundational undergraduate grades. Best ROI in Europe due to proximity to imec.</p>
-            </div>
-            <div class="card">
-                <h3>ETH Zurich / EPFL (Switzerland)</h3>
-                <span class="badge">Reach</span>
-                <p><strong>Tuition (2 yrs):</strong> ~₹8.3 Lakhs</p>
-                <p><strong>Living Cost:</strong> ~₹46-57 Lakhs</p>
-                <p><strong>Visa Process:</strong> Slow (8-12 weeks, Cantonal approval).</p>
-                <p><strong>Hurdle:</strong> "The Swiss Paradox" - extremely low tuition but exorbitant living costs. Requires 8.5+ CGPA and 320+ GRE.</p>
-            </div>
-            <div class="card">
-                <h3>Direct Ph.D. Strategy</h3>
-                <span class="badge">Strategic</span>
-                <p>For B.Tech students from IITs/NITs with an 8.5+ CGPA and taped-out projects. Bypass the MS completely. Fully funded (stipends of €2,000 - €3,500/month). Unlocks the technical glass ceiling for Chief Architect roles in industry.</p>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div class="p-6 rounded-2xl bg-white border-l-4 border-[#b87333] shadow-sm">
+                        <h4 class="text-lg font-bold mb-2">The MS Route</h4>
+                        <p class="text-sm text-slate-500">Fast entry to the industrial design teams. Focus on becoming a "Super-User" of EDA tools and standard topologies.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-white border-l-4 border-slate-400 shadow-sm">
+                        <h4 class="text-lg font-bold mb-2">The Direct PhD Route</h4>
+                        <p class="text-sm text-slate-500">Highly recommended for IIT Delhi graduates. Stipend-based, tuition-free, and leads to Senior/Staff roles in R&D labs.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-8 rounded-3xl shadow-xl border border-slate-100">
+                    <h4 class="text-xl font-bold mb-6 text-center">Cost-Benefit: The Swiss Paradox</h4>
+                    <div class="chart-container">
+                        <canvas id="costChart"></canvas>
+                    </div>
+                    <p class="text-xs text-center text-slate-400 mt-4 italic">Example: Living costs in Switzerland vs. Tuition Fees</p>
+                </div>
             </div>
         </div>
     </section>
-</div>
 
-<script>
-    // Faculty Chart Data
-    const ctx = document.getElementById('facultyChart').getContext('2d');
-    
-    // Combining JSSC and ISSCC for visual impact metric
-    const labels = ['Staszewski (UCD)', 'Makinwa (Delft)', 'Gielen (Leuven)', 'Mazzanti (Pavia)', 'Wang (ETH)', 'Enz (EPFL)', 'Andreani (Lund)', 'Reynaert (Leuven)', 'Saxena (IIT-M)'];
-    const jsscData = [140, 50, 40, 32, 40, 30, 35, 30, 10];
-    const issccData = [30, 45, 15, 18, 20, 15, 15, 19, 5];
+    <!-- Footer -->
+    <footer class="py-12 bg-white border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-sm text-slate-400">
+                The Analog Way © 2025 | Curated Research & Design
+            </p>
+        </div>
+    </footer>
 
-    new Chart(ctx, {
-        type: 'bar',
-        data: {
-            labels: labels,
-            datasets: [
-                {
-                    label: 'JSSC Publications',
-                    data: jsscData,
-                    backgroundColor: '#c86b3c',
-                },
-                {
-                    label: 'ISSCC Publications',
-                    data: issccData,
-                    backgroundColor: '#4a5d6e',
-                }
+    <script>
+        const facultyData = {
+            names: ['K. Makinwa', 'P. Reynaert', 'H. Wang', 'E. Charbon', 'G. Gielen', 'B. Nauta'],
+            isscc: [45, 19, 20, 20, 15, 25],
+            jssc: [50, 30, 40, 35, 40, 40],
+            h: [67, 50, 55, 65, 72, 60],
+            unis: ['TU Delft', 'KU Leuven', 'ETH Zurich', 'EPFL', 'KU Leuven', 'Univ. Twente'],
+            domains: ['Smart Sensors', 'THz CMOS', 'mm-Wave', 'Quantum Sensors', 'Analog EDA', 'Filters'],
+            descs: [
+                'World leader in temperature sensors and interface circuits.',
+                'Pioneer in Polymer-microwave fibers and THz power generation.',
+                'Leading expert in high-frequency transceiver architectures.',
+                'Leading the charge in Cryo-CMOS for quantum computing control.',
+                'Focused on automation and reliability of analog circuits.',
+                'The designer behind the famous "Nauta Cell" transconductor.'
             ]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            scales: {
-                x: { stacked: false, ticks: { color: '#a0a0a0' } },
-                y: { stacked: false, ticks: { color: '#a0a0a0' }, grid: { color: '#333333' } }
+        };
+
+        const ctxFaculty = document.getElementById('facultyChart').getContext('2d');
+        const facultyChart = new Chart(ctxFaculty, {
+            type: 'bar',
+            data: {
+                labels: facultyData.names,
+                datasets: [
+                    { label: 'ISSCC Pubs', data: facultyData.isscc, backgroundColor: '#b87333' },
+                    { label: 'JSSC Pubs', data: facultyData.jssc, backgroundColor: '#2d3748' }
+                ]
             },
-            plugins: {
-                legend: { labels: { color: '#f0f0f0' } }
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                onClick: (e, activeEls) => {
+                    if (activeEls.length > 0) updateFacultyDetails(activeEls[0].index);
+                }
             }
+        });
+
+        function updateFacultyDetails(idx) {
+            document.getElementById('f-name').innerText = facultyData.names[idx];
+            document.getElementById('f-uni').innerText = facultyData.unis[idx];
+            document.getElementById('f-h').innerText = facultyData.h[idx] + '+';
+            document.getElementById('f-domain').innerText = facultyData.domains[idx];
+            document.getElementById('f-desc').innerText = facultyData.descs[idx];
         }
-    });
-</script>
+
+        const ctxCost = document.getElementById('costChart').getContext('2d');
+        new Chart(ctxCost, {
+            type: 'doughnut',
+            data: {
+                labels: ['Tuition Fee', 'Living Cost', 'Other'],
+                datasets: [{ data: [15, 80, 5], backgroundColor: ['#b87333', '#2d3748', '#e2e8f0'], borderWidth: 0 }]
+            },
+            options: { responsive: true, maintainAspectRatio: false }
+        });
+    </script>
 </body>
 </html>
