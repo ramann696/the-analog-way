@@ -113,7 +113,7 @@
             <div class="mb-12 text-center">
                 <h2 class="text-3xl font-bold text-slate-900 mb-4">The Bibliometric Leaderboard</h2>
                 <p class="text-slate-600 max-w-3xl mx-auto">
-                    A quantitative look at the "Titans" of European IC design based on ISSCC and JSSC publications.
+                    A quantitative look at the "Titans" of European and Indian IC design based on ISSCC and JSSC publications.
                 </p>
             </div>
 
@@ -241,26 +241,39 @@
     <footer class="py-12 bg-white border-t border-slate-100">
         <div class="max-w-7xl mx-auto px-4 text-center">
             <p class="text-sm text-slate-400">
-                The Analog Way © 2025 | Curated Research & Design
+                The Analog Way © 2026 | Raman Naik
             </p>
         </div>
     </footer>
 
     <script>
         const facultyData = {
-            names: ['K. Makinwa', 'P. Reynaert', 'H. Wang', 'E. Charbon', 'G. Gielen', 'B. Nauta'],
-            isscc: [45, 19, 20, 20, 15, 25],
-            jssc: [50, 30, 40, 35, 40, 40],
-            h: [67, 50, 55, 65, 72, 60],
-            unis: ['TU Delft', 'KU Leuven', 'ETH Zurich', 'EPFL', 'KU Leuven', 'Univ. Twente'],
-            domains: ['Smart Sensors', 'THz CMOS', 'mm-Wave', 'Quantum Sensors', 'Analog EDA', 'Filters'],
+            names: [
+                'K. Makinwa', 'G. Gielen', 'R. Staszewski', 'C. Enz', 'A. Mazzanti', 
+                'H. Wang', 'P. Andreani', 'S. Pavan', 'S. Saxena', 'G. Banerjee'
+            ],
+            isscc: [45, 15, 30, 15, 18, 20, 15, 10, 5, 3],
+            jssc: [50, 40, 140, 30, 32, 40, 35, 30, 10, 5],
+            h: [67, 72, 71, 60, 42, 55, 45, 38, 15, 17],
+            unis: [
+                'TU Delft', 'KU Leuven', 'UCD', 'EPFL', 'Univ. Pavia', 
+                'ETH Zurich', 'Lund Univ.', 'IIT Madras', 'IIT Madras', 'IISc Bangalore'
+            ],
+            domains: [
+                'Smart Sensors', 'Analog EDA', 'ADPLL & RF', 'Low-Power RF', 'Series-Resonant VCOs', 
+                'mm-Wave & THz', 'RF CMOS & VCOs', 'CT Delta-Sigma ADCs', 'Serial Links & PLLs', 'FMCW Radar & RFIC'
+            ],
             descs: [
                 'World leader in temperature sensors and interface circuits.',
-                'Pioneer in Polymer-microwave fibers and THz power generation.',
-                'Leading expert in high-frequency transceiver architectures.',
-                'Leading the charge in Cryo-CMOS for quantum computing control.',
                 'Focused on automation and reliability of analog circuits.',
-                'The designer behind the famous "Nauta Cell" transconductor.'
+                'Pioneer of All-Digital PLLs and digital RF architectures.',
+                'Foundational figure in low-power RF and EKV transistor modeling.',
+                'Pioneer in Series-Resonance BiCMOS VCOs for ultra-low phase noise.',
+                'Leading expert in high-frequency transceiver architectures.',
+                'Highly respected for specialized RF CMOS and Class-C oscillators.',
+                'Globally recognized authority on continuous-time Delta-Sigma ADCs.',
+                'Expert in energy-efficient high-speed serial links and clock multipliers.',
+                'Innovator in RF circuits and FMCW radar-on-chip systems.'
             ]
         };
 
