@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Analog Way - European & Indian IC Research Navigator</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --bg-dark: #121212;
+            --bg-card: #1e1e1e;
+            --text-main: #f0f0f0;
+            --text-muted: #a0a0a0;
+            --accent-copper: #c86b3c;
+            --accent-slate: #4a5d6e;
+            --border-color: #333333;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        header {
+            background-color: var(--bg-card);
+            padding: 2rem;
+            text-align: center;
+            border-bottom: 2px solid var(--accent-copper);
+        }
+        h1 { margin: 0; font-size: 2.5rem; color: var(--accent-copper); }
+        h2 { color: var(--text-main); border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+        
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        .card { background-color: var(--bg-card); padding: 1.5rem; border-radius: 8px; border: 1px solid var(--border-color); }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.9rem; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid var(--border-color); }
+        th { background-color: var(--accent-slate); color: white; }
+        tr:hover { background-color: #2a2a2a; }
+        
+        .chart-container { position: relative; height: 400px; width: 100%; margin-top: 2rem; }
+        
+        .badge { display: inline-block; padding: 0.2rem 0.5rem; background-color: var(--accent-copper); color: white; border-radius: 4px; font-size: 0.8rem; margin-right: 0.5rem;}
+        
+        @media (max-width: 768px) {
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>The Analog Way</h1>
+    <p>Strategic Navigator for Elite Analog, Mixed-Signal & RFIC Higher Studies</p>
+</header>
+
+<div class="container">
+    <section id="faculty">
+        <h2>Global Faculty Impact Explorer (The "Chip Olympics" Metrics)</h2>
+        <p>A quantitative breakdown of premier researchers across Europe and India based on their publications in the field's top venues (ISSCC, JSSC, CICC). <em>Note: Publication counts are conservative baseline estimates from academic databases.</em></p>
+        
+        <div class="chart-container">
+            <canvas id="facultyChart"></canvas>
+        </div>
+
+        <div class="card" style="margin-top: 2rem;">
+            <h3>Exhaustive Faculty Directory (Europe & India)</h3>
+            <div style="overflow-x:auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Professor</th>
+                            <th>Institution</th>
+                            <th>Region</th>
+                            <th>Specialization</th>
+                            <th>h-index</th>
+                            <th>JSSC Count</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Robert B. Staszewski</td><td>UCD</td><td>Ireland</td><td>ADPLL, Time-Domain RF, Cryo-CMOS</td><td>71</td><td>140+</td></tr>
+                        <tr><td>Georges Gielen</td><td>KU Leuven</td><td>Belgium</td><td>Analog EDA, Data Converters</td><td>72</td><td>40+</td></tr>
+                        <tr><td>Kofi Makinwa</td><td>TU Delft</td><td>Netherlands</td><td>Smart Temp Sensors, Precision Analog</td><td>67</td><td>50+</td></tr>
+                        <tr><td>Andrea Mazzanti</td><td>Univ. Pavia</td><td>Italy</td><td>Series-Resonant VCOs, High-Speed RF</td><td>42</td><td>32</td></tr>
+                        <tr><td>Christian Enz</td><td>EPFL</td><td>Switzerland</td><td>Low-power RF, EKV Model, Cryo-CMOS</td><td>60+</td><td>30+</td></tr>
+                        <tr><td>Hua Wang</td><td>ETH Zurich</td><td>Switzerland</td><td>mm-Wave, THz, Photonic ICs</td><td>55+</td><td>40+</td></tr>
+                        <tr><td>Pietro Andreani</td><td>Lund Univ.</td><td>Sweden</td><td>RF CMOS, Class-C / Push-Pull VCOs</td><td>45+</td><td>35+</td></tr>
+                        <tr><td>Patrick Reynaert</td><td>KU Leuven</td><td>Belgium</td><td>RF, mm-Wave, THz, PAs</td><td>50+</td><td>30+</td></tr>
+                        <tr><td>Andrea Baschirotto</td><td>Milano-Bicocca</td><td>Italy</td><td>Data Converters, Time-to-Digital</td><td>59</td><td>25+</td></tr>
+                        <tr><td>Saurabh Saxena</td><td>IIT Madras</td><td>India</td><td>Serial Links, PLLs, Clock Multipliers</td><td>15+</td><td>10+</td></tr>
+                        <tr><td>Qadeer Ahmad Khan</td><td>IIT Madras</td><td>India</td><td>Power Management, LDOs</td><td>20+</td><td>Multiple</td></tr>
+                        <tr><td>Sankaran Aniruddhan</td><td>IIT Madras</td><td>India</td><td>5G RF Front-Ends, Phased Arrays</td><td>15+</td><td>Multiple</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="admissions" style="margin-top: 3rem;">
+        <h2>European MS Program Logistics (For Indian Applicants)</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3>TU Delft (Netherlands)</h3>
+                <span class="badge">Match/Reach</span>
+                <p><strong>Tuition (2 yrs):</strong> ~₹44.04 Lakhs</p>
+                <p><strong>Living Cost:</strong> ~₹30.5 Lakhs</p>
+                <p><strong>Visa Process:</strong> Extremely fast (4-6 weeks), handled internally.</p>
+                <p><strong>Hurdle:</strong> Requires massive upfront liquid capital (full tuition + 1 yr living) transferred to university before visa issuance.</p>
+            </div>
+            <div class="card">
+                <h3>KU Leuven (Belgium)</h3>
+                <span class="badge">Match/Safety</span>
+                <p><strong>Tuition (2 yrs):</strong> ~₹12-14 Lakhs</p>
+                <p><strong>Living Cost:</strong> ~₹18-20 Lakhs</p>
+                <p><strong>Visa Process:</strong> Fast (15-30 days).</p>
+                <p><strong>Hurdle:</strong> Heavy focus on foundational undergraduate grades. Best ROI in Europe due to proximity to imec.</p>
+            </div>
+            <div class="card">
+                <h3>ETH Zurich / EPFL (Switzerland)</h3>
+                <span class="badge">Reach</span>
+                <p><strong>Tuition (2 yrs):</strong> ~₹8.3 Lakhs</p>
+                <p><strong>Living Cost:</strong> ~₹46-57 Lakhs</p>
+                <p><strong>Visa Process:</strong> Slow (8-12 weeks, Cantonal approval).</p>
+                <p><strong>Hurdle:</strong> "The Swiss Paradox" - extremely low tuition but exorbitant living costs. Requires 8.5+ CGPA and 320+ GRE.</p>
+            </div>
+            <div class="card">
+                <h3>Direct Ph.D. Strategy</h3>
+                <span class="badge">Strategic</span>
+                <p>For B.Tech students from IITs/NITs with an 8.5+ CGPA and taped-out projects. Bypass the MS completely. Fully funded (stipends of €2,000 - €3,500/month). Unlocks the technical glass ceiling for Chief Architect roles in industry.</p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script>
+    // Faculty Chart Data
+    const ctx = document.getElementById('facultyChart').getContext('2d');
+    
+    // Combining JSSC and ISSCC for visual impact metric
+    const labels = ['Staszewski (UCD)', 'Makinwa (Delft)', 'Gielen (Leuven)', 'Mazzanti (Pavia)', 'Wang (ETH)', 'Enz (EPFL)', 'Andreani (Lund)', 'Reynaert (Leuven)', 'Saxena (IIT-M)'];
+    const jsscData = [140, 50, 40, 32, 40, 30, 35, 30, 10];
+    const issccData = [30, 45, 15, 18, 20, 15, 15, 19, 5];
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [
+                {
+                    label: 'JSSC Publications',
+                    data: jsscData,
+                    backgroundColor: '#c86b3c',
+                },
+                {
+                    label: 'ISSCC Publications',
+                    data: issccData,
+                    backgroundColor: '#4a5d6e',
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                x: { stacked: false, ticks: { color: '#a0a0a0' } },
+                y: { stacked: false, ticks: { color: '#a0a0a0' }, grid: { color: '#333333' } }
+            },
+            plugins: {
+                legend: { labels: { color: '#f0f0f0' } }
+            }
+        }
+    });
+</script>
+</body>
+</html>
