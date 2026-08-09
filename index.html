@@ -107,7 +107,7 @@
         </div>
     </section>
 
-    <!-- Section: Faculty Explorer -->
+    <!-- Section: Faculty Explorer (Now a Table) -->
     <section id="faculty" class="py-20">
         <div class="max-w-7xl mx-auto px-4">
             <div class="mb-12 text-center">
@@ -117,34 +117,139 @@
                 </p>
             </div>
 
-            <div class="bg-white p-6 rounded-3xl shadow-xl mb-12">
-                <div class="flex flex-col md:flex-row gap-8 items-center">
-                    <div class="w-full md:w-1/2">
-                        <div class="chart-container">
-                            <canvas id="facultyChart"></canvas>
-                        </div>
-                    </div>
-                    <div class="w-full md:w-1/2">
-                        <div id="facultyDetails" class="space-y-4">
-                            <h4 class="text-2xl font-bold text-[#b87333]" id="f-name">Select a Professor</h4>
-                            <p class="text-slate-600 italic" id="f-uni">Click a bar in the chart for details</p>
-                            <div class="grid grid-cols-2 gap-4 mt-6">
-                                <div class="bg-slate-50 p-4 rounded-xl">
-                                    <span class="block text-xs uppercase text-slate-400 font-bold mb-1">h-index</span>
-                                    <span class="text-xl font-bold" id="f-h">--</span>
-                                </div>
-                                <div class="bg-slate-50 p-4 rounded-xl">
-                                    <span class="block text-xs uppercase text-slate-400 font-bold mb-1">Domain</span>
-                                    <span class="text-sm font-bold" id="f-domain">--</span>
-                                </div>
-                            </div>
-                            <p class="text-sm text-slate-500 mt-4 leading-relaxed" id="f-desc">
-                                Research in top-tier venues requires physical silicon validation, the gold standard of circuit research.
-                            </p>
-                        </div>
-                    </div>
-                </div>
+            <div class="bg-white p-6 rounded-3xl shadow-xl mb-12 overflow-x-auto">
+                <table class="w-full text-left border-collapse min-w-[900px]">
+                    <thead class="bg-slate-800 text-xs uppercase tracking-widest text-slate-400">
+                        <tr>
+                            <th class="p-4 border-b border-slate-700">Professor</th>
+                            <th class="p-4 border-b border-slate-700">Institution</th>
+                            <th class="p-4 border-b border-slate-700">Specialization Domain</th>
+                            <th class="p-4 border-b border-slate-700 text-center">h-index</th>
+                            <th class="p-4 border-b border-slate-700 text-center text-[#b87333]">ISSCC</th>
+                            <th class="p-4 border-b border-slate-700 text-center text-white">JSSC</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-sm text-slate-700">
+                        <tr class="hover:bg-slate-50 border-b border-slate-100">
+                            <td class="p-4 font-bold text-slate-900">R. Staszewski</td>
+                            <td class="p-4">UCD (Ireland)</td>
+                            <td class="p-4">ADPLL & Time-Domain RF</td>
+                            <td class="p-4 text-center font-bold text-slate-500">71</td>
+                            <td class="p-4 text-center font-bold text-[#b87333]">30+</td>
+                            <td class="p-4 text-center font-bold text-slate-900">140+</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 border-b border-slate-100">
+                            <td class="p-4 font-bold text-slate-900">K. Makinwa</td>
+                            <td class="p-4">TU Delft (Netherlands)</td>
+                            <td class="p-4">Smart Sensors & Precision Analog</td>
+                            <td class="p-4 text-center font-bold text-slate-500">67</td>
+                            <td class="p-4 text-center font-bold text-[#b87333]">45+</td>
+                            <td class="p-4 text-center font-bold text-slate-900">50+</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 border-b border-slate-100">
+                            <td class="p-4 font-bold text-slate-900">G. Gielen</td>
+                            <td class="p-4">KU Leuven (Belgium)</td>
+                            <td class="p-4">Analog EDA & Data Converters</td>
+                            <td class="p-4 text-center font-bold text-slate-500">72</td>
+                            <td class="p-4 text-center font-bold text-[#b87333]">15+</td>
+                            <td class="p-4 text-center font-bold text-slate-900">40+</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 border-b border-slate-100">
+                            <td class="p-4 font-bold text-slate-900">H. Wang</td>
+                            <td class="p-4">ETH Zurich (Switzerland)</td>
+                            <td class="p-4">mm-Wave, THz & Photonic ICs</td>
+                            <td class="p-4 text-center font-bold text-slate-500">55</td>
+                            <td class="p-4 text-center font-bold text-[#b87333]">20+</td>
+                            <td class="p-4 text-center font-bold text-slate-900">40+</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 border-b border-slate-100">
+                            <td class="p-4 font-bold text-slate-900">W. Sansen (Legacy)</td>
+                            <td class="p-4">KU Leuven (Belgium)</td>
+                            <td class="p-4">Analog Design Essentials</td>
+                            <td class="p-4 text-center font-bold text-slate-500">65</td>
+                            <td class="p-4 text-center font-bold text-[#b87333]">20+</td>
+                            <td class="p-4 text-center font-bold text-slate-900">50+</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 border-b border-slate-100">
+                            <td class="p-4 font-bold text-slate-900">S. Pavan</td>
+                            <td class="p-4">IIT Madras (India)</td>
+                            <td class="p-4">CT Delta-Sigma ADCs</td>
+                            <td class="p-4 text-center font-bold text-slate-500">38</td>
+                            <td class="p-4 text-center font-bold text-[#b87333]">15+</td>
+                            <td class="p-4 text-center font-bold text-slate-900">35+</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 border-b border-slate-100">
+                            <td class="p-4 font-bold text-slate-900">A. Mazzanti</td>
+                            <td class="p-4">Univ. Pavia (Italy)</td>
+                            <td class="p-4">Series-Resonant VCOs</td>
+                            <td class="p-4 text-center font-bold text-slate-500">42</td>
+                            <td class="p-4 text-center font-bold text-[#b87333]">18</td>
+                            <td class="p-4 text-center font-bold text-slate-900">32</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 border-b border-slate-100">
+                            <td class="p-4 font-bold text-slate-900">P. Andreani</td>
+                            <td class="p-4">Lund Univ. (Sweden)</td>
+                            <td class="p-4">RF CMOS & Push-Pull VCOs</td>
+                            <td class="p-4 text-center font-bold text-slate-500">45</td>
+                            <td class="p-4 text-center font-bold text-[#b87333]">15+</td>
+                            <td class="p-4 text-center font-bold text-slate-900">35+</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 border-b border-slate-100">
+                            <td class="p-4 font-bold text-slate-900">C. Enz</td>
+                            <td class="p-4">EPFL (Switzerland)</td>
+                            <td class="p-4">Low-Power RF & EKV Modeling</td>
+                            <td class="p-4 text-center font-bold text-slate-500">60</td>
+                            <td class="p-4 text-center font-bold text-[#b87333]">15+</td>
+                            <td class="p-4 text-center font-bold text-slate-900">30+</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 border-b border-slate-100">
+                            <td class="p-4 font-bold text-slate-900">P. Harpe</td>
+                            <td class="p-4">TU Eindhoven (Netherlands)</td>
+                            <td class="p-4">Ultra-Low Power SAR ADCs</td>
+                            <td class="p-4 text-center font-bold text-slate-500">24</td>
+                            <td class="p-4 text-center font-bold text-[#b87333]">10+</td>
+                            <td class="p-4 text-center font-bold text-slate-900">25+</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 border-b border-slate-100">
+                            <td class="p-4 font-bold text-slate-900">E. Cantatore</td>
+                            <td class="p-4">TU Eindhoven (Netherlands)</td>
+                            <td class="p-4">Bioelectronics & ADCs</td>
+                            <td class="p-4 text-center font-bold text-slate-500">35</td>
+                            <td class="p-4 text-center font-bold text-[#b87333]">12+</td>
+                            <td class="p-4 text-center font-bold text-slate-900">20+</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 border-b border-slate-100">
+                            <td class="p-4 font-bold text-slate-900">B. Wicht</td>
+                            <td class="p-4">Leibniz Univ. (Germany)</td>
+                            <td class="p-4">Power Management ICs</td>
+                            <td class="p-4 text-center font-bold text-slate-500">28</td>
+                            <td class="p-4 text-center font-bold text-[#b87333]">8+</td>
+                            <td class="p-4 text-center font-bold text-slate-900">15+</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 border-b border-slate-100">
+                            <td class="p-4 font-bold text-slate-900">S. Saxena</td>
+                            <td class="p-4">IIT Madras (India)</td>
+                            <td class="p-4">Serial Links & PLLs</td>
+                            <td class="p-4 text-center font-bold text-slate-500">15</td>
+                            <td class="p-4 text-center font-bold text-[#b87333]">5+</td>
+                            <td class="p-4 text-center font-bold text-slate-900">10+</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 border-b border-slate-100">
+                            <td class="p-4 font-bold text-slate-900">G. Banerjee</td>
+                            <td class="p-4">IISc Bangalore (India)</td>
+                            <td class="p-4">FMCW Radar & RFIC</td>
+                            <td class="p-4 text-center font-bold text-slate-500">17</td>
+                            <td class="p-4 text-center font-bold text-[#b87333]">3+</td>
+                            <td class="p-4 text-center font-bold text-slate-900">5+</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
+            
+            <!-- Adding Instructions within the UI for you -->
+            <p class="text-sm text-slate-400 text-center italic mt-4">
+                * Note: To add a new professor, simply copy one of the &lt;tr&gt; blocks within the HTML and update the text details.
+            </p>
         </div>
     </section>
 
@@ -252,70 +357,6 @@
     </footer>
 
     <script>
-        const facultyData = {
-            names: [
-                'K. Makinwa', 'G. Gielen', 'R. Staszewski', 'C. Enz', 'A. Mazzanti', 
-                'H. Wang', 'P. Andreani', 'S. Pavan', 'S. Saxena', 'G. Banerjee',
-                'P. Harpe', 'B. Wicht', 'W. Sansen (Legacy)', 'E. Cantatore'
-            ],
-            isscc: [45, 15, 30, 15, 18, 20, 15, 15, 5, 3, 10, 8, 20, 12],
-            jssc: [50, 40, 140, 30, 32, 40, 35, 35, 10, 5, 25, 15, 50, 20],
-            h: [67, 72, 71, 60, 42, 55, 45, 38, 15, 17, 24, 28, 65, 35],
-            unis: [
-                'TU Delft', 'KU Leuven', 'UCD', 'EPFL', 'Univ. Pavia', 
-                'ETH Zurich', 'Lund Univ.', 'IIT Madras', 'IIT Madras', 'IISc Bangalore',
-                'TU Eindhoven', 'Leibniz Univ', 'KU Leuven', 'TU Eindhoven'
-            ],
-            domains: [
-                'Smart Sensors', 'Analog EDA', 'ADPLL & RF', 'Low-Power RF', 'Series-Resonant VCOs', 
-                'mm-Wave & THz', 'RF CMOS & VCOs', 'CT Delta-Sigma ADCs', 'Serial Links & PLLs', 'FMCW Radar & RFIC',
-                'Ultra-Low Power ADCs', 'Power Management ICs', 'Analog Design Essentials', 'Bioelectronics & ADCs'
-            ],
-            descs: [
-                'World leader in temperature sensors and interface circuits.',
-                'Focused on automation and reliability of analog circuits.',
-                'Pioneer of All-Digital PLLs and digital RF architectures.',
-                'Foundational figure in low-power RF and EKV transistor modeling.',
-                'Pioneer in Series-Resonance BiCMOS VCOs for ultra-low phase noise.',
-                'Leading expert in high-frequency transceiver architectures.',
-                'Highly respected for specialized RF CMOS and Class-C oscillators.',
-                'Globally recognized authority on continuous-time Delta-Sigma ADCs.',
-                'Expert in energy-efficient high-speed serial links and clock multipliers.',
-                'Innovator in RF circuits and FMCW radar-on-chip systems.',
-                'Renowned for ultra-low power SAR ADCs and miniature sensor nodes.',
-                'Leading expert in power management ICs and integrated power stages.',
-                'First European ISSCC Program Chair and foundational analog educator.',
-                'Specialist in biomedical front-ends and continuous-time ADCs.'
-            ]
-        };
-
-        const ctxFaculty = document.getElementById('facultyChart').getContext('2d');
-        const facultyChart = new Chart(ctxFaculty, {
-            type: 'bar',
-            data: {
-                labels: facultyData.names,
-                datasets: [
-                    { label: 'ISSCC Pubs', data: facultyData.isscc, backgroundColor: '#b87333' },
-                    { label: 'JSSC Pubs', data: facultyData.jssc, backgroundColor: '#2d3748' }
-                ]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                onClick: (e, activeEls) => {
-                    if (activeEls.length > 0) updateFacultyDetails(activeEls[0].index);
-                }
-            }
-        });
-
-        function updateFacultyDetails(idx) {
-            document.getElementById('f-name').innerText = facultyData.names[idx];
-            document.getElementById('f-uni').innerText = facultyData.unis[idx];
-            document.getElementById('f-h').innerText = facultyData.h[idx] + '+';
-            document.getElementById('f-domain').innerText = facultyData.domains[idx];
-            document.getElementById('f-desc').innerText = facultyData.descs[idx];
-        }
-
         const ctxCost = document.getElementById('costChart').getContext('2d');
         new Chart(ctxCost, {
             type: 'doughnut',
