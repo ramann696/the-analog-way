@@ -54,7 +54,7 @@
                 <div class="hidden md:flex space-x-8 text-xs font-semibold uppercase tracking-widest">
                     <a href="#frontiers" class="nav-link">Frontiers</a>
                     <a href="#faculty" class="nav-link">Faculty</a>
-                    <a href="#universities" class="nav-link">Universities</a>
+                    <a href="#universities" class="nav-link">footUniversities</a>
                     <a href="#strategy" class="nav-link">Strategy</a>
                 </div>
             </div>
@@ -68,7 +68,7 @@
                 Navigating <span class="text-[#b87333]">The Analog Way</span>
             </h1>
             <p class="text-lg text-slate-600 max-w-3xl mx-auto mb-10">
-                A strategic data-navigator for the European Analog, RF, and Mixed-Signal Integrated Circuit research landscape.
+                A strategic data-navigator for the Global Analog, RF, and Mixed-Signal Integrated Circuit research landscape.
             </p>
             <div class="flex flex-wrap justify-center gap-4">
                 <button onclick="document.getElementById('universities').scrollIntoView()" class="px-8 py-3 bg-[#b87333] text-white font-bold rounded-lg shadow-lg hover:bg-[#a05a22] transition">Institutional Comparison</button>
@@ -152,18 +152,19 @@
     <section id="universities" class="py-20 bg-slate-900 text-white">
         <div class="max-w-7xl mx-auto px-4">
             <div class="mb-12">
-                <h2 class="text-3xl font-bold mb-4">The European Triumvirate</h2>
+                <h2 class="text-3xl font-bold mb-4">The Global Triumvirate</h2>
                 <p class="text-slate-400 max-w-4xl">
                     Comparing the administrative and financial hurdles of the top schools for Analog design.
                 </p>
             </div>
 
             <div class="overflow-x-auto rounded-xl border border-slate-700">
-                <table class="w-full text-left border-collapse">
+                <table class="w-full text-left border-collapse min-w-[800px]">
                     <thead class="bg-slate-800 text-xs uppercase tracking-widest text-slate-400">
                         <tr>
                             <th class="p-4 border-b border-slate-700">Metric</th>
                             <th class="p-4 border-b border-slate-700 text-[#b87333]">TU Delft (NL)</th>
+                            <th class="p-4 border-b border-slate-700 text-[#b87333]">TU Eindhoven (NL)</th>
                             <th class="p-4 border-b border-slate-700 text-[#b87333]">KU Leuven (BE)</th>
                             <th class="p-4 border-b border-slate-700 text-[#b87333]">ETH Zurich (CH)</th>
                             <th class="p-4 border-b border-slate-700 text-[#b87333]">EPFL (CH)</th>
@@ -173,12 +174,14 @@
                         <tr class="hover:bg-slate-800">
                             <td class="p-4 border-b border-slate-700 font-bold">Min. CGPA (10 Scale)</td>
                             <td class="p-4 border-b border-slate-700">7.5+ (Strict)</td>
+                            <td class="p-4 border-b border-slate-700">7.5+</td>
                             <td class="p-4 border-b border-slate-700">8.0+ Recommended</td>
                             <td class="p-4 border-b border-slate-700">8.0+ (IIT/NIT Bias)</td>
                             <td class="p-4 border-b border-slate-700">8.0+ Top Tier</td>
                         </tr>
                         <tr class="hover:bg-slate-800">
                             <td class="p-4 border-b border-slate-700 font-bold">GRE Requirement</td>
+                            <td class="p-4 border-b border-slate-700">Optional</td>
                             <td class="p-4 border-b border-slate-700">Optional</td>
                             <td class="p-4 border-b border-slate-700">Recommended</td>
                             <td class="p-4 border-b border-slate-700">Required (320+)</td>
@@ -187,6 +190,7 @@
                         <tr class="hover:bg-slate-800">
                             <td class="p-4 border-b border-slate-700 font-bold">Tuition (2 yrs)</td>
                             <td class="p-4 border-b border-slate-700">~₹44 Lakhs</td>
+                            <td class="p-4 border-b border-slate-700">~₹38 Lakhs</td>
                             <td class="p-4 border-b border-slate-700">~₹14 Lakhs</td>
                             <td class="p-4 border-b border-slate-700">~₹8.3 Lakhs</td>
                             <td class="p-4 border-b border-slate-700">~₹8.3 Lakhs</td>
@@ -194,6 +198,7 @@
                         <tr class="hover:bg-slate-800 bg-slate-800/50">
                             <td class="p-4 border-b border-slate-700 font-bold">Total Cost (₹)</td>
                             <td class="p-4 border-b border-slate-700 font-bold text-red-400">~75 Lakhs</td>
+                            <td class="p-4 border-b border-slate-700 font-bold text-orange-400">~66 Lakhs</td>
                             <td class="p-4 border-b border-slate-700 font-bold text-green-400">~32 Lakhs</td>
                             <td class="p-4 border-b border-slate-700 font-bold">~60 Lakhs</td>
                             <td class="p-4 border-b border-slate-700 font-bold">~56 Lakhs</td>
@@ -250,18 +255,21 @@
         const facultyData = {
             names: [
                 'K. Makinwa', 'G. Gielen', 'R. Staszewski', 'C. Enz', 'A. Mazzanti', 
-                'H. Wang', 'P. Andreani', 'S. Pavan', 'S. Saxena', 'G. Banerjee'
+                'H. Wang', 'P. Andreani', 'S. Pavan', 'S. Saxena', 'G. Banerjee',
+                'P. Harpe', 'B. Wicht', 'W. Sansen (Legacy)', 'E. Cantatore'
             ],
-            isscc: [45, 15, 30, 15, 18, 20, 15, 10, 5, 3],
-            jssc: [50, 40, 140, 30, 32, 40, 35, 30, 10, 5],
-            h: [67, 72, 71, 60, 42, 55, 45, 38, 15, 17],
+            isscc: [45, 15, 30, 15, 18, 20, 15, 15, 5, 3, 10, 8, 20, 12],
+            jssc: [50, 40, 140, 30, 32, 40, 35, 35, 10, 5, 25, 15, 50, 20],
+            h: [67, 72, 71, 60, 42, 55, 45, 38, 15, 17, 24, 28, 65, 35],
             unis: [
                 'TU Delft', 'KU Leuven', 'UCD', 'EPFL', 'Univ. Pavia', 
-                'ETH Zurich', 'Lund Univ.', 'IIT Madras', 'IIT Madras', 'IISc Bangalore'
+                'ETH Zurich', 'Lund Univ.', 'IIT Madras', 'IIT Madras', 'IISc Bangalore',
+                'TU Eindhoven', 'Leibniz Univ', 'KU Leuven', 'TU Eindhoven'
             ],
             domains: [
                 'Smart Sensors', 'Analog EDA', 'ADPLL & RF', 'Low-Power RF', 'Series-Resonant VCOs', 
-                'mm-Wave & THz', 'RF CMOS & VCOs', 'CT Delta-Sigma ADCs', 'Serial Links & PLLs', 'FMCW Radar & RFIC'
+                'mm-Wave & THz', 'RF CMOS & VCOs', 'CT Delta-Sigma ADCs', 'Serial Links & PLLs', 'FMCW Radar & RFIC',
+                'Ultra-Low Power ADCs', 'Power Management ICs', 'Analog Design Essentials', 'Bioelectronics & ADCs'
             ],
             descs: [
                 'World leader in temperature sensors and interface circuits.',
@@ -273,7 +281,11 @@
                 'Highly respected for specialized RF CMOS and Class-C oscillators.',
                 'Globally recognized authority on continuous-time Delta-Sigma ADCs.',
                 'Expert in energy-efficient high-speed serial links and clock multipliers.',
-                'Innovator in RF circuits and FMCW radar-on-chip systems.'
+                'Innovator in RF circuits and FMCW radar-on-chip systems.',
+                'Renowned for ultra-low power SAR ADCs and miniature sensor nodes.',
+                'Leading expert in power management ICs and integrated power stages.',
+                'First European ISSCC Program Chair and foundational analog educator.',
+                'Specialist in biomedical front-ends and continuous-time ADCs.'
             ]
         };
 
