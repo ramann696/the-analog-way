@@ -296,7 +296,7 @@ const SIGNAL = [
   (u, t) => .3 * sin(u * 7 + t * .7) + .12 * sin(u * 15.5 - t * .9),
 ];
 /* the visitor's own signal: cursor movement, remembered for a few seconds so it can travel along the line */
-const heardAt = new Float32Array(600); let headAt = 0, clock = 0, push = 0, voice = 0, lastMove = -9;
+const heardAt = new Float32Array(600); let headAt = 0, clock = 0, push = 0, voice = 0, lastMove = -99;
 function heard(d) { const k = clamp(d, 0, 9.9) * 60, i = Math.floor(k), n = heardAt.length; return lerp(heardAt[(headAt - i + n * 2) % n], heardAt[(headAt - i - 1 + n * 2) % n], k - i); }
 function listen(t, dt) { for (clock += Math.min(dt, .5); clock >= 1 / 60; clock -= 1 / 60) { const rest = step(1.2, 2.6, t - lastMove); push *= .965; voice += (clamp(push, -1, 1) * (1 - rest) + rest * .8 * sin((t - clock) * 3.4) - voice) * .16; headAt = (headAt + 1) % heardAt.length; heardAt[headAt] = voice; } }
 const line = (u, t) => { const v = clamp(u, 0, LAST), i = Math.floor(v), f = step(.34, .66, v - i), a = SIGNAL[i](u, t); return f <= 0 ? a : lerp(a, SIGNAL[Math.min(LAST, i + 1)](u, t), f); };
@@ -496,7 +496,7 @@ SHELF.forEach((q, i) => { const b = document.createElement('button'); b.textCont
 takeDown(0);
 $('hum').setAttribute('d', Array.from({ length: 200 }, (_, i) => `${i ? 'L' : 'M'}${4 + i * 1.97} ${(55 + 46 * step(0, 130, i) * sin(i * .33)).toFixed(1)}`).join(''));
 addEventListener('resize', measure); document.fonts.ready.then(measure); new ResizeObserver(measure).observe($('deep')); measure(); U = clamp(scrollY / stepH, 0, LAST);
-requestAnimationFrame(ms => { before = ms; frame(ms); });
+requestAnimationFrame(ms => { before = ms; if (!still) for (let k = 620; k > 0; k--) listen(ms / 1000 - k / 60, 1 / 60 + 1e-7); frame(ms); });
 }
 </script>
 </body>
