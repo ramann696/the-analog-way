@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sualkuchi, by bicycle</title>
+<meta name="description" content="A bicycle ride to Assam's silk village, from egg to cloth, with practical advice if you want to go.">
+<meta property="og:title" content="Sualkuchi, by bicycle"><meta property="og:type" content="article">
+<meta property="og:description" content="I rode to Assam's silk village to see cloth being woven, and ended up following an insect.">
+<meta property="og:image" content="https://ramann696.github.io/the-analog-way/writing/sualkuchi/photos/bicycle-mustard-field.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --ground: #fffefb; --ink: #2b0c14; --red: #a8152d; --muga: #e0a128; --gutter: clamp(1.25rem, 5vw, 5rem); }
+  * { box-sizing: border-box; margin: 0; min-width: 0; }
+  body { background: var(--ground); color: var(--ink); font: 400 1.1875rem/1.65 Hind, "Segoe UI", sans-serif; }
+  a { color: inherit; text-underline-offset: 4px; }
+  :focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
+  .page { display: grid; grid-template-columns: minmax(0, 1fr) clamp(13rem, 29vw, 28rem); }
+  .cloth { position: sticky; top: 0; height: 100vh; height: 100dvh; background: var(--red); }
+  .cloth canvas { display: block; width: 100%; height: 100%; }
+  main { padding: 0 var(--gutter) 6rem; }
+  .bar { height: 76px; display: flex; align-items: center; font-weight: 600; }
+  .bar a { min-height: 44px; display: flex; align-items: center; }
+  h1, h2, h3, blockquote, .sign { font-family: "Rozha One", "Bodoni MT", serif; font-weight: 400; letter-spacing: -.01em; text-wrap: balance; }
+  h1 { font-size: clamp(2.9rem, 6.6vw, 6rem); line-height: .98; color: var(--red); margin-top: clamp(2rem, 11vh, 7rem); }
+  .summary { font-size: clamp(1.25rem, 2vw, 1.5rem); line-height: 1.4; max-width: 34ch; margin-top: 1.2rem; text-wrap: pretty; }
+  .when { margin-top: 1rem; font-weight: 500; color: #7c4a4f; }
+  article { max-width: 50rem; margin-top: clamp(3rem, 12vh, 7rem); }
+  article > * + * { margin-top: 1.25rem; }
+  article h2 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); line-height: 1.1; margin-top: 4rem; }
+  article h3 { font-size: 1.5rem; line-height: 1.2; margin-top: 2.5rem; }
+  blockquote { font-size: clamp(1.7rem, 3.2vw, 2.4rem); line-height: 1.18; color: var(--red); margin-block: 2.6rem; }
+  article > p, article > ul, article > h2, article > h3, article > blockquote { max-width: 62ch; }
+  ul { padding-left: 1.15rem; } li + li { margin-top: .8rem; } li::marker { color: var(--red); }
+  figure { margin: 0; } article > figure, .photos { margin-block: 2.2rem; }
+  .zoom { display: block; width: 100%; padding: 0; border: 0; background: #ead9cf; cursor: zoom-in; }
+  .zoom img { width: 100%; height: auto; display: block; }
+  figcaption { font-size: 1rem; line-height: 1.4; color: #7c4a4f; margin-top: .5rem; }
+  .photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 1.1rem; align-items: start; }
+  .photos > .full, .photos > .crop { grid-column: 1 / -1; } .photos > .rows { grid-row: span 2; }
+  .photos > .crop img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 35%; }
+  .big { margin: auto; border: 0; padding: 0; background: none; color: #fff; max-width: 96vw; max-height: 96dvh; text-align: center; }
+  .big::backdrop { background: #1c0509f2; }
+  .big img { max-width: 94vw; max-height: 80dvh; display: block; margin: auto; }
+  .big p { max-width: 60ch; margin: .7rem auto; font-size: 1rem; line-height: 1.4; }
+  .big button { font: 600 1rem Hind, sans-serif; color: #fff; background: none; border: 2px solid #fff; border-radius: 99px; min-height: 44px; padding: .1rem 1.3rem 0; cursor: pointer; }
+  html { scroll-padding-top: 1.5rem; }
+  .todo { background: #fdeec9; padding: 1rem 1.2rem 1.05rem; font-size: 1.0625rem; line-height: 1.5; }
+  .todo b { display: block; font-weight: 600; color: var(--red); }
+  .todo.photo { min-height: 15rem; display: flex; flex-direction: column; justify-content: flex-end; background: #f6dcd5; }
+  .end { margin-top: 5rem; }
+  .sign { font-size: 1.9rem; line-height: 1.1; margin-bottom: 1rem; }
+  @media (max-width: 660px) {
+    body { font-size: 1.125rem; line-height: 1.6; }
+    .page { display: flex; flex-direction: column; }
+    .cloth { order: -1; height: 74px; z-index: 2; }
+    h1 { margin-top: 1.2rem; font-size: clamp(2.7rem, 13vw, 4.4rem); }
+    html { scroll-padding-top: 92px; }
+    .photos { gap: 1.2rem .8rem; } figcaption { font-size: .9375rem; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <div class="bar"><a href="../../#writing">Back to The Analog Way</a></div>
+    <h1 id="title">Sualkuchi, by bicycle</h1>
+    <p class="summary" id="summary"></p>
+    <p class="when" id="when"></p>
+    <article id="post"></article>
+    <div class="end"><p class="sign">Raman Naik</p><a href="../../#writing">More writing</a></div>
+  </main>
+  <div class="cloth" id="cloth" aria-hidden="true"><canvas id="loom"></canvas></div>
+</div>
+
+<script type="module">
+import { load } from '../post.js';
+
+const $ = id => document.getElementById(id);
+try {
+  const { meta, nodes, words, todo } = await load('post.md', 'photos/sizes.json');
+  if (meta.title) document.title = $('title').textContent = meta.title;
+  $('summary').textContent = meta.summary || '';
+  $('when').textContent = [meta.date, todo ? 'Draft' : `${Math.max(1, Math.round(words / 220))} min read`].filter(Boolean).join('. ');
+  $('post').replaceChildren(...nodes);
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+} catch { $('post').textContent = 'The text of this post could not be loaded. Please refresh the page.'; }
+
+/* ---------- the loom: reading the post weaves the cloth, one row of thread at a time ---------- */
+const cv = $('loom'), g = cv.getContext('2d'), box = $('cloth'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const RED = '#a8152d', DEEP = '#7f0c20', GOLD = '#e8ac34', PALE = '#fff3d9', WARM = '#c9793a';
+let W, H, dpr, cell, across, along, side, cloth, done = 0, drawn = -1;
+
+/* the pattern, read as (a = position across the cloth, b = row along it): borders, a line of diamonds, small flowers */
+function thread(a, b) {
+  const edge = Math.min(a, across - 1 - a), mid = (across - 1) / 2;
+  if (edge < 2) return GOLD;
+  if (edge === 3) return PALE;
+  if (edge < 9 && across > 34) { const k = Math.abs(((b + (edge - 6)) % 10 + 10) % 10 - 5); return k + Math.abs(edge - 6) < 4 ? (k + Math.abs(edge - 6) < 2 ? PALE : GOLD) : DEEP; }
+  if (edge === 10 && across > 34) return GOLD;
+  const P = 34, m = ((b % P) + P) % P - P / 2, x = Math.abs(a - mid), y = Math.abs(m), d = x + y;
+  if (across > 30) {
+    if (d < 2) return RED;
+    if (d < 5) return PALE;
+    if (d > 6 && d < 9) return GOLD;
+    if (d > 10 && d < 13 && (x < 2 || y < 2 || Math.abs(x - y) < 2)) return WARM;
+    if (Math.abs(d - 15) < 1) return GOLD;
+    const u = ((a - mid) % 12 + 18) % 12 - 6, v = ((b + P / 2) % P) - P / 2, q = Math.abs(u) + Math.abs(((v % 12) + 18) % 12 - 6);
+    if (d > 18 && q < 2) return GOLD;
+    return RED;
+  }
+  const k = Math.abs(a - mid) + Math.abs((b % 14) - 7); /* narrow ribbon on phones */
+  return k < 2 ? PALE : k < 5 ? GOLD : k === 6 ? WARM : RED;
+}
+function measure() {
+  dpr = Math.min(2, devicePixelRatio || 1); W = box.clientWidth; H = box.clientHeight; cv.width = W * dpr; cv.height = H * dpr;
+  side = W > H * 1.5; /* on a phone the cloth is a ribbon, woven from left to right */
+  cell = side ? 5 : clamp(W / 62, 5, 7.5); const A = side ? H : W, B = side ? W : H;
+  across = Math.floor(A / cell); if (across % 2 === 0) across--; along = Math.ceil(B / cell); cell = A / across;
+  cloth = document.createElement('canvas'); cloth.width = cv.width; cloth.height = cv.height; drawn = 0;
+}
+const rect = (c, a, b, wa, wb) => side ? c.fillRect(b, a, wb, wa) : c.fillRect(a, b, wa, wb);
+function weave(c, b) { /* one row: the thread passes over and under, so every second stitch sits a little lower */
+  for (let a = 0; a < across; a++) {
+    const over = (a + b) % 2 === 0; c.fillStyle = DEEP; rect(c, a * cell, b * cell, cell + .5, cell + .5);
+    c.fillStyle = thread(a, b); c.globalAlpha = over ? 1 : .8; over ? rect(c, a * cell, b * cell + cell * .08, cell, cell * .84) : rect(c, a * cell + cell * .08, b * cell, cell * .84, cell); c.globalAlpha = 1;
+  }
+}
+function frame(ms) {
+  const most = document.documentElement.scrollHeight - innerHeight, read = most > 0 ? clamp(scrollY / most, 0, 1) : 1, goal = (.16 + .84 * read) * along;
+  done = still || Math.abs(goal - done) < .02 ? goal : done + (goal - done) * .09;
+  const rows = Math.min(along, Math.floor(done)), c = cloth.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  while (drawn < rows) weave(c, drawn++);
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#8c1024'; g.fillRect(0, 0, cv.width, cv.height); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  /* bare warp, waiting */
+  for (let a = 0; a < across; a++) { g.fillStyle = a % 2 ? '#f7d9a0' : '#e6b04e'; g.globalAlpha = .75; const w = Math.sin(a * .7 + (still ? 0 : ms / 900)) * .35; rect(g, a * cell + cell * .38 + w, rows * cell, Math.max(1, cell * .2), (side ? W : H) - rows * cell); } g.globalAlpha = 1;
+  /* woven part */
+  g.save(); g.beginPath(); rect2(0, 0, side ? H : W, rows * cell); g.clip(); g.drawImage(cloth, 0, 0, W, H); g.restore();
+  if (rows < along) { /* the shuttle carries the gold line of the home page across */
+    const A = side ? H : W, f = still ? .5 : .5 + .5 * Math.sin(ms / 1100), dir = still ? 1 : Math.sign(Math.cos(ms / 1100)) || 1, p = A * (.08 + .84 * f), y = (rows + .9) * cell, L = side ? 13 : 30, T = side ? 4 : 7;
+    g.strokeStyle = '#ffc13d'; g.lineWidth = side ? 2 : 3; g.lineCap = 'round'; g.beginPath(); const from = dir > 0 ? 0 : A, n = 24;
+    for (let i = 0; i <= n; i++) { const a = from + (p - from) * i / n, b = y + (side ? 2 : 5) * Math.sin(i * .9 + ms / 260) * Math.sin(Math.PI * i / n); side ? g.lineTo(b, a) : g.lineTo(a, b); } g.stroke();
+    g.fillStyle = '#4a1a0c'; g.beginPath(); for (const [a, b] of [[-L, 0], [0, -T], [L, 0], [0, T]]) side ? g.lineTo(y + b, p + a) : g.lineTo(p + a, y + b); g.closePath(); g.fill(); g.lineJoin = 'round'; g.strokeStyle = '#4a1a0c'; g.lineWidth = side ? 2 : 4; g.stroke();
+    g.fillStyle = '#ffc13d'; g.beginPath(); side ? g.ellipse(y, p, T * .4, L * .42, 0, 0, 7) : g.ellipse(p, y, L * .42, T * .4, 0, 0, 7); g.fill();
+  }
+  requestAnimationFrame(frame);
+}
+function rect2(a, b, wa, wb) { side ? g.rect(b, a, wb, wa) : g.rect(a, b, wa, wb); }
+addEventListener('resize', measure); measure(); requestAnimationFrame(frame);
+</script>
+</body>
+</html>

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Analog Way | Research & Education Navigator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --bg-main: #fdfcf8;
+            --accent-copper: #b87333;
+            --text-slate: #2d3748;
+            --card-white: #ffffff;
+        }
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-slate);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(184, 115, 51, 0.1);
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover {
+            color: var(--accent-copper);
+            border-bottom: 2px solid var(--accent-copper);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-card shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-[#b87333] rounded flex items-center justify-center text-white font-bold">~</div>
+                    <a href="../" class="text-xl font-bold tracking-tight text-slate-800 uppercase text-sm">The Analog Way</a>
+                </div>
+                <div class="hidden md:flex space-x-8 text-xs font-semibold uppercase tracking-widest">
+                    <a href="#frontiers" class="nav-link">Frontiers</a>
+                    <a href="#faculty" class="nav-link">Faculty</a>
+                    <a href="#universities" class="nav-link">Universities</a>
+                    <a href="#strategy" class="nav-link">Strategy</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="pt-32 pb-16 px-4">
+        <div class="max-w-5xl mx-auto text-center">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6 leading-tight">
+                Navigating <span class="text-[#b87333]">The Analog Way</span>
+            </h1>
+            <p class="text-lg text-slate-600 max-w-3xl mx-auto mb-10">
+                A strategic data-navigator for the Global Analog, RF, and Mixed-Signal Integrated Circuit research landscape.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <button onclick="document.getElementById('universities').scrollIntoView()" class="px-8 py-3 bg-[#b87333] text-white font-bold rounded-lg shadow-lg hover:bg-[#a05a22] transition">Institutional Comparison</button>
+                <button onclick="document.getElementById('faculty').scrollIntoView()" class="px-8 py-3 bg-white border-2 border-slate-200 text-slate-700 font-bold rounded-lg hover:border-[#b87333] transition">Faculty Metrics</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section: Research Frontiers -->
+    <section id="frontiers" class="py-20 bg-white bg-opacity-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">Research Frontiers</h2>
+                <p class="text-slate-600 max-w-4xl">
+                    The path to high-impact IC design starts with identifying the most promising research domains. Europe dominates the "physical layer" of the semiconductor stack.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="p-8 rounded-2xl bg-white border border-slate-100 shadow-sm hover:shadow-md transition">
+                    <div class="text-3xl mb-4">📡</div>
+                    <h3 class="text-xl font-bold mb-2">mm-Wave & sub-THz</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">Pioneering the 6G frontier and high-resolution automotive radar systems.</p>
+                </div>
+                <div class="p-8 rounded-2xl bg-white border border-slate-100 shadow-sm hover:shadow-md transition">
+                    <div class="text-3xl mb-4">❄️</div>
+                    <h3 class="text-xl font-bold mb-2">Cryo-CMOS</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">Developing control electronics for quantum computer scalability at 4K.</p>
+                </div>
+                <div class="p-8 rounded-2xl bg-white border border-slate-100 shadow-sm hover:shadow-md transition">
+                    <div class="text-3xl mb-4">🏥</div>
+                    <h3 class="text-xl font-bold mb-2">Bio-Interfaces</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">Ultra-low-power sensing for implantable neural and medical interfaces.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Faculty Explorer (Now a Table) -->
+    <section id="faculty" class="py-20">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="mb-12 text-center">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">The Bibliometric Leaderboard</h2>
+                <p class="text-slate-600 max-w-3xl mx-auto">
+                    A quantitative look at the "Titans" of European and Indian IC design based on ISSCC and JSSC publications.
+                </p>
+            </div>
+
+            <div class="bg-white p-6 rounded-3xl shadow-xl mb-12 overflow-x-auto">
+                <table class="w-full text-left border-collapse min-w-[900px]">
+                    <thead class="bg-slate-800 text-xs uppercase tracking-widest text-slate-400">
+                        <tr>
+                            <th class="p-4 border-b border-slate-700">Professor</th>
+                            <th class="p-4 border-b border-slate-700">Institution</th>
+                            <th class="p-4 border-b border-slate-700">Specialization Domain</th>
+                            <th class="p-4 border-b border-slate-700 text-center">h-index</th>
+                            <th class="p-4 border-b border-slate-700 text-center text-[#b87333]">ISSCC</th>
+                            <th class="p-4 border-b border-slate-700 text-center text-white">JSSC</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-sm text-slate-700">
+                        <tr class="hover:bg-slate-50 border-b border-slate-100">
+                            <td class="p-4 font-bold text-slate-900">R. Staszewski</td>
+                            <td class="p-4">UCD (Ireland)</td>
+                            <td class="p-4">ADPLL & Time-Domain RF</td>
+                            <td class="p-4 text-center font-bold text-slate-500">71</td>
+                            <td class="p-4 text-center font-bold text-[#b87333]">30+</td>
+                            <td class="p-4 text-center font-bold text-slate-900">140+</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 border-b border-slate-100">
+                            <td class="p-4 font-bold text-slate-900">K. Makinwa</td>
+                            <td class="p-4">TU Delft (Netherlands)</td>
+                            <td class="p-4">Smart Sensors & Precision Analog</td>
+                            <td class="p-4 text-center font-bold text-slate-500">67</td>
+                            <td class="p-4 text-center font-bold text-[#b87333]">45+</td>
+                            <td class="p-4 text-center font-bold text-slate-900">50+</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 border-b border-slate-100">
+                            <td class="p-4 font-bold text-slate-900">G. Gielen</td>
+                            <td class="p-4">KU Leuven (Belgium)</td>
+                            <td class="p-4">Analog EDA & Data Converters</td>
+                            <td class="p-4 text-center font-bold text-slate-500">72</td>
+                            <td class="p-4 text-center font-bold text-[#b87333]">15+</td>
+                            <td class="p-4 text-center font-bold text-slate-900">40+</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 border-b border-slate-100">
+                            <td class="p-4 font-bold text-slate-900">H. Wang</td>
+                            <td class="p-4">ETH Zurich (Switzerland)</td>
+                            <td class="p-4">mm-Wave, THz & Photonic ICs</td>
+                            <td class="p-4 text-center font-bold text-slate-500">55</td>
+                            <td class="p-4 text-center font-bold text-[#b87333]">20+</td>
+                            <td class="p-4 text-center font-bold text-slate-900">40+</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 border-b border-slate-100">
+                            <td class="p-4 font-bold text-slate-900">W. Sansen (Legacy)</td>
+                            <td class="p-4">KU Leuven (Belgium)</td>
+                            <td class="p-4">Analog Design Essentials</td>
+                            <td class="p-4 text-center font-bold text-slate-500">65</td>
+                            <td class="p-4 text-center font-bold text-[#b87333]">20+</td>
+                            <td class="p-4 text-center font-bold text-slate-900">50+</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 border-b border-slate-100">
+                            <td class="p-4 font-bold text-slate-900">S. Pavan</td>
+                            <td class="p-4">IIT Madras (India)</td>
+                            <td class="p-4">CT Delta-Sigma ADCs</td>
+                            <td class="p-4 text-center font-bold text-slate-500">38</td>
+                            <td class="p-4 text-center font-bold text-[#b87333]">15+</td>
+                            <td class="p-4 text-center font-bold text-slate-900">35+</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 border-b border-slate-100">
+                            <td class="p-4 font-bold text-slate-900">A. Mazzanti</td>
+                            <td class="p-4">Univ. Pavia (Italy)</td>
+                            <td class="p-4">Series-Resonant VCOs</td>
+                            <td class="p-4 text-center font-bold text-slate-500">42</td>
+                            <td class="p-4 text-center font-bold text-[#b87333]">18</td>
+                            <td class="p-4 text-center font-bold text-slate-900">32</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 border-b border-slate-100">
+                            <td class="p-4 font-bold text-slate-900">P. Andreani</td>
+                            <td class="p-4">Lund Univ. (Sweden)</td>
+                            <td class="p-4">RF CMOS & Push-Pull VCOs</td>
+                            <td class="p-4 text-center font-bold text-slate-500">45</td>
+                            <td class="p-4 text-center font-bold text-[#b87333]">15+</td>
+                            <td class="p-4 text-center font-bold text-slate-900">35+</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 border-b border-slate-100">
+                            <td class="p-4 font-bold text-slate-900">C. Enz</td>
+                            <td class="p-4">EPFL (Switzerland)</td>
+                            <td class="p-4">Low-Power RF & EKV Modeling</td>
+                            <td class="p-4 text-center font-bold text-slate-500">60</td>
+                            <td class="p-4 text-center font-bold text-[#b87333]">15+</td>
+                            <td class="p-4 text-center font-bold text-slate-900">30+</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 border-b border-slate-100">
+                            <td class="p-4 font-bold text-slate-900">P. Harpe</td>
+                            <td class="p-4">TU Eindhoven (Netherlands)</td>
+                            <td class="p-4">Ultra-Low Power SAR ADCs</td>
+                            <td class="p-4 text-center font-bold text-slate-500">24</td>
+                            <td class="p-4 text-center font-bold text-[#b87333]">10+</td>
+                            <td class="p-4 text-center font-bold text-slate-900">25+</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 border-b border-slate-100">
+                            <td class="p-4 font-bold text-slate-900">E. Cantatore</td>
+                            <td class="p-4">TU Eindhoven (Netherlands)</td>
+                            <td class="p-4">Bioelectronics & ADCs</td>
+                            <td class="p-4 text-center font-bold text-slate-500">35</td>
+                            <td class="p-4 text-center font-bold text-[#b87333]">12+</td>
+                            <td class="p-4 text-center font-bold text-slate-900">20+</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 border-b border-slate-100">
+                            <td class="p-4 font-bold text-slate-900">B. Wicht</td>
+                            <td class="p-4">Leibniz Univ. (Germany)</td>
+                            <td class="p-4">Power Management ICs</td>
+                            <td class="p-4 text-center font-bold text-slate-500">28</td>
+                            <td class="p-4 text-center font-bold text-[#b87333]">8+</td>
+                            <td class="p-4 text-center font-bold text-slate-900">15+</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 border-b border-slate-100">
+                            <td class="p-4 font-bold text-slate-900">S. Saxena</td>
+                            <td class="p-4">IIT Madras (India)</td>
+                            <td class="p-4">Serial Links & PLLs</td>
+                            <td class="p-4 text-center font-bold text-slate-500">15</td>
+                            <td class="p-4 text-center font-bold text-[#b87333]">5+</td>
+                            <td class="p-4 text-center font-bold text-slate-900">10+</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 border-b border-slate-100">
+                            <td class="p-4 font-bold text-slate-900">G. Banerjee</td>
+                            <td class="p-4">IISc Bangalore (India)</td>
+                            <td class="p-4">FMCW Radar & RFIC</td>
+                            <td class="p-4 text-center font-bold text-slate-500">17</td>
+                            <td class="p-4 text-center font-bold text-[#b87333]">3+</td>
+                            <td class="p-4 text-center font-bold text-slate-900">5+</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <p class="text-sm text-slate-500 text-center mt-4">I collected these figures by hand and am checking them again. Please confirm anything important at the source.</p>
+        </div>
+    </section>
+
+    <!-- Section: University Comparison -->
+    <section id="universities" class="py-20 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold mb-4">The Global Triumvirate</h2>
+                <p class="text-slate-400 max-w-4xl">
+                    Comparing the administrative and financial hurdles of the top schools for Analog design.
+                </p>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-700">
+                <table class="w-full text-left border-collapse min-w-[800px]">
+                    <thead class="bg-slate-800 text-xs uppercase tracking-widest text-slate-400">
+                        <tr>
+                            <th class="p-4 border-b border-slate-700">Metric</th>
+                            <th class="p-4 border-b border-slate-700 text-[#b87333]">TU Delft (NL)</th>
+                            <th class="p-4 border-b border-slate-700 text-[#b87333]">TU Eindhoven (NL)</th>
+                            <th class="p-4 border-b border-slate-700 text-[#b87333]">KU Leuven (BE)</th>
+                            <th class="p-4 border-b border-slate-700 text-[#b87333]">ETH Zurich (CH)</th>
+                            <th class="p-4 border-b border-slate-700 text-[#b87333]">EPFL (CH)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-sm">
+                        <tr class="hover:bg-slate-800">
+                            <td class="p-4 border-b border-slate-700 font-bold">Min. CGPA (10 Scale)</td>
+                            <td class="p-4 border-b border-slate-700">7.5+ (Strict)</td>
+                            <td class="p-4 border-b border-slate-700">7.5+</td>
+                            <td class="p-4 border-b border-slate-700">8.0+ Recommended</td>
+                            <td class="p-4 border-b border-slate-700">8.0+ (IIT/NIT Bias)</td>
+                            <td class="p-4 border-b border-slate-700">8.0+ Top Tier</td>
+                        </tr>
+                        <tr class="hover:bg-slate-800">
+                            <td class="p-4 border-b border-slate-700 font-bold">GRE Requirement</td>
+                            <td class="p-4 border-b border-slate-700">Optional</td>
+                            <td class="p-4 border-b border-slate-700">Optional</td>
+                            <td class="p-4 border-b border-slate-700">Recommended</td>
+                            <td class="p-4 border-b border-slate-700">Required (320+)</td>
+                            <td class="p-4 border-b border-slate-700">Required (320+)</td>
+                        </tr>
+                        <tr class="hover:bg-slate-800">
+                            <td class="p-4 border-b border-slate-700 font-bold">Tuition (2 yrs)</td>
+                            <td class="p-4 border-b border-slate-700">~₹44 Lakhs</td>
+                            <td class="p-4 border-b border-slate-700">~₹38 Lakhs</td>
+                            <td class="p-4 border-b border-slate-700">~₹14 Lakhs</td>
+                            <td class="p-4 border-b border-slate-700">~₹8.3 Lakhs</td>
+                            <td class="p-4 border-b border-slate-700">~₹8.3 Lakhs</td>
+                        </tr>
+                        <tr class="hover:bg-slate-800 bg-slate-800/50">
+                            <td class="p-4 border-b border-slate-700 font-bold">Total Cost (₹)</td>
+                            <td class="p-4 border-b border-slate-700 font-bold text-red-400">~75 Lakhs</td>
+                            <td class="p-4 border-b border-slate-700 font-bold text-orange-400">~66 Lakhs</td>
+                            <td class="p-4 border-b border-slate-700 font-bold text-green-400">~32 Lakhs</td>
+                            <td class="p-4 border-b border-slate-700 font-bold">~60 Lakhs</td>
+                            <td class="p-4 border-b border-slate-700 font-bold">~56 Lakhs</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Career Strategy -->
+    <section id="strategy" class="py-20">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="mb-12 text-center">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">Strategic Decision Framework</h2>
+                <p class="text-slate-600 max-w-3xl mx-auto">
+                    In the Analog world, the line between academia and industry is beautifully blurred.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div class="p-6 rounded-2xl bg-white border-l-4 border-[#b87333] shadow-sm">
+                        <h4 class="text-lg font-bold mb-2">The MS Route</h4>
+                        <p class="text-sm text-slate-500">Fast entry to the industrial design teams. Focus on becoming a "Super-User" of EDA tools and standard topologies.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-white border-l-4 border-slate-400 shadow-sm">
+                        <h4 class="text-lg font-bold mb-2">The Direct PhD Route</h4>
+                        <p class="text-sm text-slate-500">Highly recommended for IIT Delhi graduates. Stipend-based, tuition-free, and leads to Senior/Staff roles in R&D labs.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-8 rounded-3xl shadow-xl border border-slate-100">
+                    <h4 class="text-xl font-bold mb-6 text-center">Cost-Benefit: The Swiss Paradox</h4>
+                    <div class="chart-container">
+                        <canvas id="costChart"></canvas>
+                    </div>
+                    <p class="text-xs text-center text-slate-400 mt-4 italic">Example: Living costs in Switzerland vs. Tuition Fees</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-white border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-sm text-slate-400">
+                The Analog Way © 2026 | Raman Naik
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        const ctxCost = document.getElementById('costChart').getContext('2d');
+        new Chart(ctxCost, {
+            type: 'doughnut',
+            data: {
+                labels: ['Tuition Fee', 'Living Cost', 'Other'],
+                datasets: [{ data: [15, 80, 5], backgroundColor: ['#b87333', '#2d3748', '#e2e8f0'], borderWidth: 0 }]
+            },
+            options: { responsive: true, maintainAspectRatio: false }
+        });
+    </script>
+</body>
+</html>

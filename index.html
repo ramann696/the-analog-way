@@ -1,371 +1,503 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Analog Way | Research & Education Navigator</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <style>
-        :root {
-            --bg-main: #fdfcf8;
-            --accent-copper: #b87333;
-            --text-slate: #2d3748;
-            --card-white: #ffffff;
-        }
-        body {
-            background-color: var(--bg-main);
-            color: var(--text-slate);
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        }
-        .chart-container {
-            position: relative;
-            width: 100%;
-            max-width: 700px;
-            margin-left: auto;
-            margin-right: auto;
-            height: 350px;
-            max-height: 400px;
-        }
-        .glass-card {
-            background: rgba(255, 255, 255, 0.8);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(184, 115, 51, 0.1);
-        }
-        .nav-link {
-            transition: all 0.3s ease;
-        }
-        .nav-link:hover {
-            color: var(--accent-copper);
-            border-bottom: 2px solid var(--accent-copper);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Analog Way</title>
+<meta name="description" content="Raman Naik: analog circuits, nature, reading and travel. A life so far, drawn as one line.">
+<meta property="og:title" content="The Analog Way"><meta property="og:type" content="website">
+<meta property="og:description" content="Small things, made larger. A life so far, drawn as one line.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f7b733'/%3E%3Cpath d='M9 6v20l16-10z' fill='%231c1b2e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --sky: #f7b733; --ink: #1c1b2e; --cream: #fff4e2; --gutter: clamp(1.25rem, 5vw, 5rem); }
+  * { box-sizing: border-box; margin: 0; min-width: 0; }
+  html { scroll-snap-type: y proximity; background: #061427; }
+  body { color: var(--ink); font: 400 1.125rem/1.5 Hind, "Segoe UI", sans-serif; overflow-x: clip; }
+  canvas#c { position: fixed; inset: 0; width: 100%; height: 100%; }
+  h1, h2, h3 { font-family: "Rozha One", "Bodoni MT", serif; font-weight: 400; letter-spacing: -.01em; text-wrap: balance; }
+  a { color: inherit; text-underline-offset: 4px; }
+  button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+  /* the story: scroll moves the line sideways, the words stay in place */
+  header { position: fixed; z-index: 3; inset: 0 0 auto; height: 76px; padding-inline: var(--gutter); display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+  header a { min-height: 44px; display: flex; align-items: center; }
+  .step { height: 115vh; scroll-snap-align: start; }
+  .step:last-child { height: 100vh; }
+  .step > div { position: fixed; z-index: 2; top: clamp(84px, 13vh, 140px); left: 0; right: 0; padding-inline: var(--gutter); opacity: 0; visibility: hidden; }
+  .step h1, .step h2 { font-size: clamp(2.25rem, 5.6vw, 4.75rem); line-height: 1.02; max-width: 15ch; margin-bottom: .9rem; }
+  .step p { max-width: 45ch; text-wrap: pretty; }
+  .touch { display: none; } @media (hover: none) { .touch { display: inline; } .hover { display: none; } }
+  .more { min-height: 44px; margin-top: .7rem; padding: .15rem 1.2rem 0; border: 2px solid currentColor; border-radius: 99px; font-weight: 600; }
+  .more:hover { background: var(--ink); color: var(--sky); }
+  /* the chart of what one person can change */
+  .acts { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: start; }
+  .step .acts h2 { font-size: clamp(2rem, 4.4vw, 3.9rem); }
+  .bars { list-style: none; padding: 0; display: grid; gap: clamp(3px, .8vh, 9px); }
+  .bars li { display: grid; grid-template-columns: minmax(0, 12.6rem) minmax(0, 1fr); gap: .8rem; align-items: center; line-height: 1.15; font-weight: 500; font-size: 1.0625rem; }
+  .bars li > span:first-child { text-align: right; }
+  .bars i { display: flex; align-items: center; font-style: normal; font-weight: 600; gap: .5rem; }
+  .bars i::before { content: ""; height: clamp(15px, 3vh, 26px); width: calc((100% - 2.6rem) * var(--v) / 2); background: #0f6b3c; border-radius: 0 3px 3px 0; }
+  .acts .note { font-size: .9375rem; line-height: 1.35; margin-top: .7rem; max-width: none; }
+  dialog.info { margin: auto; border: 0; padding: clamp(1.4rem, 4vw, 2.6rem); width: min(44rem, 94vw); max-height: 90dvh; overflow: auto; background: #fffbe9; color: #20101f; }
+  dialog.info::backdrop { background: #12061acc; }
+  dialog.info h2 { font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.05; margin-bottom: 1rem; }
+  dialog.info dl { display: grid; gap: 1.1rem; } dialog.info dt { font: 400 1.75rem/1.1 "Rozha One", serif; color: #a8152d; } dialog.info dd { margin: .1rem 0 0; }
+  dialog.info p + p { margin-top: .9rem; } dialog.info .src { font-size: .9375rem; margin-top: 1.4rem; }
+  dialog.info button { min-height: 44px; margin-top: 1.4rem; padding: .15rem 1.4rem 0; border-radius: 99px; background: #20101f; color: #fffbe9; font-weight: 600; }
+  .dive { display: inline-flex; align-items: center; min-height: 48px; margin-top: 1.1rem; padding: .15rem 1.4rem 0; border-radius: 99px; background: var(--ink); color: var(--sky); font-weight: 600; text-decoration: none; }
+  .low { position: fixed; z-index: 3; inset: auto 0 clamp(.9rem, 3.5vh, 2.2rem); padding-inline: var(--gutter); display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; color: var(--cream); font-weight: 500; pointer-events: none; }
+  .map { position: relative; width: min(330px, 58vw); height: 44px; pointer-events: auto; }
+  .map canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .map div { position: absolute; inset: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
+
+  /* below the surface */
+  #deep { position: relative; z-index: 2; color: var(--cream); padding: 6vh var(--gutter) 12vh calc(var(--gutter) + clamp(1.6rem, 6vw, 6rem)); }
+  #deep nav { display: flex; flex-wrap: wrap; gap: .2rem 1.6rem; font-weight: 600; }
+  #deep nav a { min-height: 44px; display: flex; align-items: center; }
+  .band { padding-block: clamp(4.5rem, 13vh, 9rem); max-width: 1120px; }
+  .band > h2 { font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1; margin-bottom: .8rem; }
+  .lead { max-width: 50ch; font-size: 1.1875rem; margin-bottom: 2.4rem; text-wrap: pretty; }
+  .state { display: inline-block; font-size: .9375rem; font-weight: 600; color: #ffc65a; }
+
+  .work { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2.4rem clamp(2rem, 5vw, 5rem); }
+  .work .main { grid-row: span 7; background: #ffb01f; color: #231300; padding: clamp(1.4rem, 3vw, 2.4rem); display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; align-self: start; position: sticky; top: 2rem; }
+  .work .main .state { color: #7a2a00; }
+  .work .main svg { width: 100%; height: auto; }
+  .work h3 { font-size: 1.5rem; line-height: 1.15; margin-bottom: .3rem; }
+  .work .main h3 { font-size: clamp(1.9rem, 3.4vw, 2.9rem); }
+
+  .essays { list-style: none; padding: 0; }
+  .essays li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); gap: .3rem 2.5rem; align-items: baseline; padding-block: 1.05rem; border-top: 1px solid #ffffff38; }
+  .essays h3 { font-size: clamp(1.5rem, 3.2vw, 2.4rem); line-height: 1.1; }
+
+  .shelf { display: flex; align-items: flex-end; gap: 6px; border-bottom: 10px solid #b86b34; padding-inline: 14px; overflow-x: auto; }
+  .shelf button { flex: none; writing-mode: vertical-rl; text-orientation: sideways; transform: rotate(180deg); display: flex; align-items: center; padding: 14px 6px; font: 400 1.1875rem/1.1 "Rozha One", serif; border-radius: 2px; transition: translate .25s; white-space: nowrap; }
+  .shelf button:hover, .shelf button[aria-pressed="true"] { translate: 0 -12px; }
+  .shelf button:focus-visible { outline-offset: -5px; }
+  .about-book { margin-top: 1.4rem; min-height: 7.5rem; max-width: 46ch; }
+  .about-book h3 { font-size: 1.75rem; line-height: 1.15; }
+
+  .out { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem clamp(2rem, 5vw, 5rem); }
+  .out blockquote { grid-column: 1 / -1; font: 400 clamp(2rem, 5.4vw, 4.4rem)/1.05 "Rozha One", serif; color: #8fe3c2; text-wrap: balance; }
+  .out h3 { font-size: 1.5rem; margin-bottom: .3rem; }
+  #about p { max-width: 54ch; margin-bottom: 1rem; }
+  .sign { font: 400 2rem/1.1 "Rozha One", serif; margin-top: 2rem; }
+  @media (max-width: 900px) { .work { grid-template-columns: minmax(0, 1fr); } .work .main { position: static; } }
+  @media (max-width: 720px) {
+    body { font-size: 1.0625rem; line-height: 1.42; }
+    .step > div { top: 84px; }
+    .acts { grid-template-columns: minmax(0, 1fr); gap: .7rem; } .step .acts h2 { font-size: 1.9rem; margin-bottom: .4rem; }
+    .bars li { grid-template-columns: minmax(0, 9.2rem) minmax(0, 1fr); font-size: .9375rem; gap: .6rem; } .bars i::before { height: 15px; }
+    .acts .note { font-size: .875rem; margin-top: .5rem; } .acts .more { margin-top: .5rem; }
+    .out, .essays li { grid-template-columns: minmax(0, 1fr); }
+    #deep { padding-left: calc(var(--gutter) + 1.5rem); }
+  }
+  @media (min-width: 640px) and (max-width: 720px) { .acts { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 1.4rem; } }
+  @media (max-width: 639px) and (max-height: 760px) { .acts p:not(.note) { display: none; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
 </head>
-<body class="antialiased">
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<header id="head"><span>The Analog Way</span><a href="#work">Skip the story</a></header>
 
-    <!-- Navigation -->
-    <nav class="fixed top-0 w-full z-50 glass-card shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16 items-center">
-                <div class="flex items-center gap-2">
-                    <div class="w-8 h-8 bg-[#b87333] rounded flex items-center justify-center text-white font-bold">~</div>
-                    <span class="text-xl font-bold tracking-tight text-slate-800 uppercase text-sm">The Analog Way</span>
-                </div>
-                <div class="hidden md:flex space-x-8 text-xs font-semibold uppercase tracking-widest">
-                    <a href="#frontiers" class="nav-link">Frontiers</a>
-                    <a href="#faculty" class="nav-link">Faculty</a>
-                    <a href="#universities" class="nav-link">Universities</a>
-                    <a href="#strategy" class="nav-link">Strategy</a>
-                </div>
-            </div>
-        </div>
-    </nav>
+<main>
+<div id="story">
+  <section class="step"><div>
+    <h1>Small things, made larger</h1>
+    <p>An amplifier takes a signal too small to notice and makes it large enough to matter. I design circuits that do this. <span class="hover">Move your cursor up and down: the tiny ripple on the left is you, and the wave on the right is what comes out.</span><span class="touch">Watch the tiny ripple go in on the left, and the wave come out on the right.</span> Then scroll, and see where else it happened.</p>
+  </div></section>
+  <section class="step"><div>
+    <h2>It begins in Sundargarh</h2>
+    <p>That is home, in Odisha. I speak Odia, and I am most fluent in the way we speak it there: Sundargarhi and Sambalpuri.</p>
+  </div></section>
+  <section class="step"><div>
+    <h2>A year that looks flat</h2>
+    <p>I took a drop year before I got into IIT. From far away, nothing seems to happen in it. But an amplifier needs a quiet, steady level before it can lift anything. Engineers call it the bias. A seed calls it soil.</p>
+  </div></section>
+  <section class="step"><div>
+    <h2>I began in biotechnology</h2>
+    <p>That was my first department at IIT Delhi. DNA, seen from the side, is two waves twisting around each other. Engineers twist wires together in pairs too, to keep a signal clean.</p>
+  </div></section>
+  <section class="step"><div>
+    <h2>Then the helix unwound</h2>
+    <p>After first year I moved to Electrical Engineering, but the curiosity came with me. In my fourth semester, already an electrical student, I took introductory biology and topped the class.</p>
+  </div></section>
+  <section class="step"><div>
+    <h2>Analog was noise at first</h2>
+    <p>I met it in my fifth semester. I read my notes again, and again, and again. Add up the same faint signal enough times, and it rises out of the noise. Then it clicked.</p>
+  </div></section>
+  <section class="step"><div>
+    <h2>Now I build things that hum</h2>
+    <p>My BTech project is an oscillator: an amplifier that listens to itself. A whisper goes around the loop, comes back larger, and settles into one steady note.</p>
+  </div></section>
+  <section class="step"><div>
+    <h2>I go looking for hills</h2>
+    <p>And waterfalls, old places, and local people to talk to. We are children of nature. I would like to live close to it.</p>
+  </div></section>
+  <section class="step"><div>
+    <h2>The small signal that worries me</h2>
+    <p>This line is real. It is the temperature of the Earth, about 1.4 °C higher now than in the 1880s. It sounds like nothing. But the planet amplifies it: less ice and more water vapour bring still more heat.</p>
+    <button class="more" type="button" data-open="heat">What it has already changed</button>
+  </div></section>
+  <section class="step"><div>
+    <div class="acts">
+      <div><h2>We can bend the line</h2><p>One person is a small signal too. Here is how much each choice keeps out of the air.</p>
+        <button class="more" type="button" data-open="acts">About these numbers</button></div>
+      <div><ul class="bars" id="bars" aria-label="Tonnes of CO2 equivalent saved per person each year"></ul>
+        <p class="note">Tonnes of CO₂ per person, each year. Middle estimates of 53 studies (Ivanova et al., 2020).</p></div>
+    </div>
+  </div></section>
+  <section class="step" id="open"><div>
+    <h2>Open water</h2>
+    <p>In Lakshadweep I kayaked and swam, and loved it. My BTech ends in May 2027, and higher studies come next. The rest of me is below the surface.</p>
+    <a class="dive" href="#work">Dive in</a>
+  </div></section>
+</div>
 
-    <!-- Hero Section -->
-    <header class="pt-32 pb-16 px-4">
-        <div class="max-w-5xl mx-auto text-center">
-            <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6 leading-tight">
-                Navigating <span class="text-[#b87333]">The Analog Way</span>
-            </h1>
-            <p class="text-lg text-slate-600 max-w-3xl mx-auto mb-10">
-                A strategic data-navigator for the Global Analog, RF, and Mixed-Signal Integrated Circuit research landscape.
-            </p>
-            <div class="flex flex-wrap justify-center gap-4">
-                <button onclick="document.getElementById('universities').scrollIntoView()" class="px-8 py-3 bg-[#b87333] text-white font-bold rounded-lg shadow-lg hover:bg-[#a05a22] transition">Institutional Comparison</button>
-                <button onclick="document.getElementById('faculty').scrollIntoView()" class="px-8 py-3 bg-white border-2 border-slate-200 text-slate-700 font-bold rounded-lg hover:border-[#b87333] transition">Faculty Metrics</button>
-            </div>
-        </div>
-    </header>
+<div id="deep">
+  <nav aria-label="Sections"><a href="#work">Work</a><a href="#writing">Writing</a><a href="#reading">Reading and watching</a><a href="#outside">Outside</a><a href="#about">About</a></nav>
 
-    <!-- Section: Research Frontiers -->
-    <section id="frontiers" class="py-20 bg-white bg-opacity-50">
-        <div class="max-w-7xl mx-auto px-4">
-            <div class="mb-12">
-                <h2 class="text-3xl font-bold text-slate-900 mb-4">Research Frontiers</h2>
-                <p class="text-slate-600 max-w-4xl">
-                    The path to high-impact IC design starts with identifying the most promising research domains. Europe dominates the "physical layer" of the semiconductor stack.
-                </p>
-            </div>
-            
-            <div class="grid md:grid-cols-3 gap-8">
-                <div class="p-8 rounded-2xl bg-white border border-slate-100 shadow-sm hover:shadow-md transition">
-                    <div class="text-3xl mb-4">📡</div>
-                    <h3 class="text-xl font-bold mb-2">mm-Wave & sub-THz</h3>
-                    <p class="text-sm text-slate-500 leading-relaxed">Pioneering the 6G frontier and high-resolution automotive radar systems.</p>
-                </div>
-                <div class="p-8 rounded-2xl bg-white border border-slate-100 shadow-sm hover:shadow-md transition">
-                    <div class="text-3xl mb-4">❄️</div>
-                    <h3 class="text-xl font-bold mb-2">Cryo-CMOS</h3>
-                    <p class="text-sm text-slate-500 leading-relaxed">Developing control electronics for quantum computer scalability at 4K.</p>
-                </div>
-                <div class="p-8 rounded-2xl bg-white border border-slate-100 shadow-sm hover:shadow-md transition">
-                    <div class="text-3xl mb-4">🏥</div>
-                    <h3 class="text-xl font-bold mb-2">Bio-Interfaces</h3>
-                    <p class="text-sm text-slate-500 leading-relaxed">Ultra-low-power sensing for implantable neural and medical interfaces.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+  <section class="band" id="work">
+    <h2>Work</h2>
+    <p class="lead">Circuits that listen, circuits that hum, and what went wrong along the way.</p>
+    <div class="work">
+      <article class="main">
+        <div><span class="state">Working on it now</span><h3>An oscillator that keeps its note pure</h3><p>My BTech project: a CMOS oscillator based on series resonance. Every real oscillator wavers a little. I am trying to understand where that wavering comes from, and to make less of it.</p></div>
+        <svg viewBox="0 0 400 110" aria-hidden="true"><path id="hum" fill="none" stroke="#7a2a00" stroke-width="5" stroke-linecap="round"/></svg>
+      </article>
+      <article><h3>My first <span style="white-space:nowrap">low-noise</span> amplifier</h3><p>It hears a faint Wi-Fi signal at 5.5 GHz without adding much noise of its own. Designed in 65 nm CMOS, as a schematic.</p></article>
+      <article><h3>A loop that locks on</h3><p>A 2.4 GHz phase-locked loop: it chases a steady reference until the two move together. Designed and simulated in Cadence.</p></article>
+      <article><h3>One amplifier, many ways to stay calm</h3><p>For the IEEE SSCS Chipathon: an amplifier that can switch between different ways of staying stable. Still going on.</p></article>
+      <article><h3>A board for ultrasound</h3><p>A circuit board that sends pulses to an array of tiny ultrasound transducers, then listens for what comes back.</p></article>
+      <article><h3>Finding people with 5G</h3><p>My summer internship at Samsung Research in 2026: a neural network that works out where someone is from radio signals.</p></article>
+      <article><h3>Electronics Club, IIT Delhi</h3><p>I am co-founding it with friends, so that final-year students share what they know with the years below.</p></article>
+      <article><h3><a href="research-map/">A map of analog research</a></h3><p>Where this site started: labs, professors and costs for studying analog design. I am checking its numbers again.</p></article>
+    </div>
+  </section>
 
-    <!-- Section: Faculty Explorer (Now a Table) -->
-    <section id="faculty" class="py-20">
-        <div class="max-w-7xl mx-auto px-4">
-            <div class="mb-12 text-center">
-                <h2 class="text-3xl font-bold text-slate-900 mb-4">The Bibliometric Leaderboard</h2>
-                <p class="text-slate-600 max-w-3xl mx-auto">
-                    A quantitative look at the "Titans" of European and Indian IC design based on ISSCC and JSSC publications.
-                </p>
-            </div>
+  <section class="band" id="writing">
+    <h2>Writing</h2>
+    <p class="lead">Places I have been, and questions I keep returning to. The first one is here. The rest are on their way.</p>
+    <ul class="essays">
+      <li><h3><a href="writing/sualkuchi/">Sualkuchi, by bicycle</a></h3><p><span class="state">New</span><br>From egg to cloth in Assam’s silk village, and the moth that came out in my room.</p></li>
+      <li><h3>Arjuna’s question</h3><p>With Krishna beside him, he did not ask how to win. He asked what was right.</p></li>
+      <li><h3>Why the first reading never sticks</h3><p>I studied a method for a whole summer. One conversation would have shown how little had stayed.</p></li>
+      <li><h3>From biotechnology to circuits</h3><p>What I left, what I kept, and what I still wonder about.</p></li>
+      <li><h3>Three bugs that fooled me</h3><p>How a result can look good for the wrong reason.</p></li>
+    </ul>
+  </section>
 
-            <div class="bg-white p-6 rounded-3xl shadow-xl mb-12 overflow-x-auto">
-                <table class="w-full text-left border-collapse min-w-[900px]">
-                    <thead class="bg-slate-800 text-xs uppercase tracking-widest text-slate-400">
-                        <tr>
-                            <th class="p-4 border-b border-slate-700">Professor</th>
-                            <th class="p-4 border-b border-slate-700">Institution</th>
-                            <th class="p-4 border-b border-slate-700">Specialization Domain</th>
-                            <th class="p-4 border-b border-slate-700 text-center">h-index</th>
-                            <th class="p-4 border-b border-slate-700 text-center text-[#b87333]">ISSCC</th>
-                            <th class="p-4 border-b border-slate-700 text-center text-white">JSSC</th>
-                        </tr>
-                    </thead>
-                    <tbody class="text-sm text-slate-700">
-                        <tr class="hover:bg-slate-50 border-b border-slate-100">
-                            <td class="p-4 font-bold text-slate-900">R. Staszewski</td>
-                            <td class="p-4">UCD (Ireland)</td>
-                            <td class="p-4">ADPLL & Time-Domain RF</td>
-                            <td class="p-4 text-center font-bold text-slate-500">71</td>
-                            <td class="p-4 text-center font-bold text-[#b87333]">30+</td>
-                            <td class="p-4 text-center font-bold text-slate-900">140+</td>
-                        </tr>
-                        <tr class="hover:bg-slate-50 border-b border-slate-100">
-                            <td class="p-4 font-bold text-slate-900">K. Makinwa</td>
-                            <td class="p-4">TU Delft (Netherlands)</td>
-                            <td class="p-4">Smart Sensors & Precision Analog</td>
-                            <td class="p-4 text-center font-bold text-slate-500">67</td>
-                            <td class="p-4 text-center font-bold text-[#b87333]">45+</td>
-                            <td class="p-4 text-center font-bold text-slate-900">50+</td>
-                        </tr>
-                        <tr class="hover:bg-slate-50 border-b border-slate-100">
-                            <td class="p-4 font-bold text-slate-900">G. Gielen</td>
-                            <td class="p-4">KU Leuven (Belgium)</td>
-                            <td class="p-4">Analog EDA & Data Converters</td>
-                            <td class="p-4 text-center font-bold text-slate-500">72</td>
-                            <td class="p-4 text-center font-bold text-[#b87333]">15+</td>
-                            <td class="p-4 text-center font-bold text-slate-900">40+</td>
-                        </tr>
-                        <tr class="hover:bg-slate-50 border-b border-slate-100">
-                            <td class="p-4 font-bold text-slate-900">H. Wang</td>
-                            <td class="p-4">ETH Zurich (Switzerland)</td>
-                            <td class="p-4">mm-Wave, THz & Photonic ICs</td>
-                            <td class="p-4 text-center font-bold text-slate-500">55</td>
-                            <td class="p-4 text-center font-bold text-[#b87333]">20+</td>
-                            <td class="p-4 text-center font-bold text-slate-900">40+</td>
-                        </tr>
-                        <tr class="hover:bg-slate-50 border-b border-slate-100">
-                            <td class="p-4 font-bold text-slate-900">W. Sansen (Legacy)</td>
-                            <td class="p-4">KU Leuven (Belgium)</td>
-                            <td class="p-4">Analog Design Essentials</td>
-                            <td class="p-4 text-center font-bold text-slate-500">65</td>
-                            <td class="p-4 text-center font-bold text-[#b87333]">20+</td>
-                            <td class="p-4 text-center font-bold text-slate-900">50+</td>
-                        </tr>
-                        <tr class="hover:bg-slate-50 border-b border-slate-100">
-                            <td class="p-4 font-bold text-slate-900">S. Pavan</td>
-                            <td class="p-4">IIT Madras (India)</td>
-                            <td class="p-4">CT Delta-Sigma ADCs</td>
-                            <td class="p-4 text-center font-bold text-slate-500">38</td>
-                            <td class="p-4 text-center font-bold text-[#b87333]">15+</td>
-                            <td class="p-4 text-center font-bold text-slate-900">35+</td>
-                        </tr>
-                        <tr class="hover:bg-slate-50 border-b border-slate-100">
-                            <td class="p-4 font-bold text-slate-900">A. Mazzanti</td>
-                            <td class="p-4">Univ. Pavia (Italy)</td>
-                            <td class="p-4">Series-Resonant VCOs</td>
-                            <td class="p-4 text-center font-bold text-slate-500">42</td>
-                            <td class="p-4 text-center font-bold text-[#b87333]">18</td>
-                            <td class="p-4 text-center font-bold text-slate-900">32</td>
-                        </tr>
-                        <tr class="hover:bg-slate-50 border-b border-slate-100">
-                            <td class="p-4 font-bold text-slate-900">P. Andreani</td>
-                            <td class="p-4">Lund Univ. (Sweden)</td>
-                            <td class="p-4">RF CMOS & Push-Pull VCOs</td>
-                            <td class="p-4 text-center font-bold text-slate-500">45</td>
-                            <td class="p-4 text-center font-bold text-[#b87333]">15+</td>
-                            <td class="p-4 text-center font-bold text-slate-900">35+</td>
-                        </tr>
-                        <tr class="hover:bg-slate-50 border-b border-slate-100">
-                            <td class="p-4 font-bold text-slate-900">C. Enz</td>
-                            <td class="p-4">EPFL (Switzerland)</td>
-                            <td class="p-4">Low-Power RF & EKV Modeling</td>
-                            <td class="p-4 text-center font-bold text-slate-500">60</td>
-                            <td class="p-4 text-center font-bold text-[#b87333]">15+</td>
-                            <td class="p-4 text-center font-bold text-slate-900">30+</td>
-                        </tr>
-                        <tr class="hover:bg-slate-50 border-b border-slate-100">
-                            <td class="p-4 font-bold text-slate-900">P. Harpe</td>
-                            <td class="p-4">TU Eindhoven (Netherlands)</td>
-                            <td class="p-4">Ultra-Low Power SAR ADCs</td>
-                            <td class="p-4 text-center font-bold text-slate-500">24</td>
-                            <td class="p-4 text-center font-bold text-[#b87333]">10+</td>
-                            <td class="p-4 text-center font-bold text-slate-900">25+</td>
-                        </tr>
-                        <tr class="hover:bg-slate-50 border-b border-slate-100">
-                            <td class="p-4 font-bold text-slate-900">E. Cantatore</td>
-                            <td class="p-4">TU Eindhoven (Netherlands)</td>
-                            <td class="p-4">Bioelectronics & ADCs</td>
-                            <td class="p-4 text-center font-bold text-slate-500">35</td>
-                            <td class="p-4 text-center font-bold text-[#b87333]">12+</td>
-                            <td class="p-4 text-center font-bold text-slate-900">20+</td>
-                        </tr>
-                        <tr class="hover:bg-slate-50 border-b border-slate-100">
-                            <td class="p-4 font-bold text-slate-900">B. Wicht</td>
-                            <td class="p-4">Leibniz Univ. (Germany)</td>
-                            <td class="p-4">Power Management ICs</td>
-                            <td class="p-4 text-center font-bold text-slate-500">28</td>
-                            <td class="p-4 text-center font-bold text-[#b87333]">8+</td>
-                            <td class="p-4 text-center font-bold text-slate-900">15+</td>
-                        </tr>
-                        <tr class="hover:bg-slate-50 border-b border-slate-100">
-                            <td class="p-4 font-bold text-slate-900">S. Saxena</td>
-                            <td class="p-4">IIT Madras (India)</td>
-                            <td class="p-4">Serial Links & PLLs</td>
-                            <td class="p-4 text-center font-bold text-slate-500">15</td>
-                            <td class="p-4 text-center font-bold text-[#b87333]">5+</td>
-                            <td class="p-4 text-center font-bold text-slate-900">10+</td>
-                        </tr>
-                        <tr class="hover:bg-slate-50 border-b border-slate-100">
-                            <td class="p-4 font-bold text-slate-900">G. Banerjee</td>
-                            <td class="p-4">IISc Bangalore (India)</td>
-                            <td class="p-4">FMCW Radar & RFIC</td>
-                            <td class="p-4 text-center font-bold text-slate-500">17</td>
-                            <td class="p-4 text-center font-bold text-[#b87333]">3+</td>
-                            <td class="p-4 text-center font-bold text-slate-900">5+</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            
-            <!-- Adding Instructions within the UI for you -->
-            <p class="text-sm text-slate-400 text-center italic mt-4">
-                * Note: To add a new professor, simply copy one of the &lt;tr&gt; blocks within the HTML and update the text details.
-            </p>
-        </div>
-    </section>
+  <section class="band" id="reading">
+    <h2>Reading and watching</h2>
+    <p class="lead">A shelf that will keep changing. Take something down.</p>
+    <div class="shelf" id="shelf"></div>
+    <div class="about-book" id="book" aria-live="polite"></div>
+  </section>
 
-    <!-- Section: University Comparison -->
-    <section id="universities" class="py-20 bg-slate-900 text-white">
-        <div class="max-w-7xl mx-auto px-4">
-            <div class="mb-12">
-                <h2 class="text-3xl font-bold mb-4">The Global Triumvirate</h2>
-                <p class="text-slate-400 max-w-4xl">
-                    Comparing the administrative and financial hurdles of the top schools for Analog design.
-                </p>
-            </div>
+  <section class="band" id="outside">
+    <h2>Outside</h2>
+    <div class="out">
+      <blockquote>Reduce, reuse, recycle.</blockquote>
+      <div><h3><a href="writing/sualkuchi/">On a bicycle</a></h3><p>To Sualkuchi, past mustard fields along the Brahmaputra.</p></div>
+      <div><h3>On the water</h3><p>Kayaking and swimming in Lakshadweep. The kayak on this page comes from there.</p></div>
+      <div><h3>In the hills</h3><p>Waterfalls, cultural heritage, and the people who live beside them. I ask them a lot of questions.</p></div>
+    </div>
+  </section>
 
-            <div class="overflow-x-auto rounded-xl border border-slate-700">
-                <table class="w-full text-left border-collapse min-w-[800px]">
-                    <thead class="bg-slate-800 text-xs uppercase tracking-widest text-slate-400">
-                        <tr>
-                            <th class="p-4 border-b border-slate-700">Metric</th>
-                            <th class="p-4 border-b border-slate-700 text-[#b87333]">TU Delft (NL)</th>
-                            <th class="p-4 border-b border-slate-700 text-[#b87333]">TU Eindhoven (NL)</th>
-                            <th class="p-4 border-b border-slate-700 text-[#b87333]">KU Leuven (BE)</th>
-                            <th class="p-4 border-b border-slate-700 text-[#b87333]">ETH Zurich (CH)</th>
-                            <th class="p-4 border-b border-slate-700 text-[#b87333]">EPFL (CH)</th>
-                        </tr>
-                    </thead>
-                    <tbody class="text-sm">
-                        <tr class="hover:bg-slate-800">
-                            <td class="p-4 border-b border-slate-700 font-bold">Min. CGPA (10 Scale)</td>
-                            <td class="p-4 border-b border-slate-700">7.5+ (Strict)</td>
-                            <td class="p-4 border-b border-slate-700">7.5+</td>
-                            <td class="p-4 border-b border-slate-700">8.0+ Recommended</td>
-                            <td class="p-4 border-b border-slate-700">8.0+ (IIT/NIT Bias)</td>
-                            <td class="p-4 border-b border-slate-700">8.0+ Top Tier</td>
-                        </tr>
-                        <tr class="hover:bg-slate-800">
-                            <td class="p-4 border-b border-slate-700 font-bold">GRE Requirement</td>
-                            <td class="p-4 border-b border-slate-700">Optional</td>
-                            <td class="p-4 border-b border-slate-700">Optional</td>
-                            <td class="p-4 border-b border-slate-700">Recommended</td>
-                            <td class="p-4 border-b border-slate-700">Required (320+)</td>
-                            <td class="p-4 border-b border-slate-700">Required (320+)</td>
-                        </tr>
-                        <tr class="hover:bg-slate-800">
-                            <td class="p-4 border-b border-slate-700 font-bold">Tuition (2 yrs)</td>
-                            <td class="p-4 border-b border-slate-700">~₹44 Lakhs</td>
-                            <td class="p-4 border-b border-slate-700">~₹38 Lakhs</td>
-                            <td class="p-4 border-b border-slate-700">~₹14 Lakhs</td>
-                            <td class="p-4 border-b border-slate-700">~₹8.3 Lakhs</td>
-                            <td class="p-4 border-b border-slate-700">~₹8.3 Lakhs</td>
-                        </tr>
-                        <tr class="hover:bg-slate-800 bg-slate-800/50">
-                            <td class="p-4 border-b border-slate-700 font-bold">Total Cost (₹)</td>
-                            <td class="p-4 border-b border-slate-700 font-bold text-red-400">~75 Lakhs</td>
-                            <td class="p-4 border-b border-slate-700 font-bold text-orange-400">~66 Lakhs</td>
-                            <td class="p-4 border-b border-slate-700 font-bold text-green-400">~32 Lakhs</td>
-                            <td class="p-4 border-b border-slate-700 font-bold">~60 Lakhs</td>
-                            <td class="p-4 border-b border-slate-700 font-bold">~56 Lakhs</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </section>
+  <section class="band" id="about">
+    <h2>About</h2>
+    <p>I am a final-year Electrical Engineering student at IIT Delhi, working on analog and radio-frequency circuits. I care about nature, philosophy, books, and asking better questions.</p>
+    <p>I finish in May 2027 and go on to higher studies.</p>
+    <p class="sign"><span>Raman Naik</span></p>
+  </section>
+</div>
+</main>
+<dialog class="info" id="heat" aria-labelledby="heat-t">
+  <h2 id="heat-t">What a small number has already changed</h2>
+  <dl>
+    <div><dt>1.55 °C</dt><dd>How far 2024, the hottest year ever measured, was above the average of 1850 to 1900. In 2025 it was 1.43 °C. The eleven hottest years on record are the last eleven, 2015 to 2025.</dd></div>
+    <div><dt>0.90 °C warmer nights</dt><dd>In India, 2024 was the warmest year since records began in 1901, and its nights warmed the most, compared with the average of 1991 to 2020.</dd></div>
+    <div><dt>4.75 mm every year</dt><dd>How fast the sea rose from 2012 to 2025. Between 1993 and 2011 it was 2.65 mm a year.</dd></div>
+    <div><dt>10 to 15 days</dt><dd>How far some rearers in Assam have moved their Muga silkworm seasons, to avoid losing the worms. Muga lives outdoors, on trees. I <a href="writing/sualkuchi/">saw those trees in Sualkuchi</a>.</dd></div>
+  </dl>
+  <p class="src">Sources: <a href="https://wmo.int/publication-series/state-of-global-climate/state-of-global-climate-2025">WMO, State of the Global Climate 2025</a>, <a href="https://www.un.org/sustainabledevelopment/blog/2025/01/press-release-wmo-confirms-2024-as-warmest-year-on-record-at-about-1-55c-above-pre-industrial-level/">WMO on 2024</a>, <a href="https://internal.imd.gov.in/press_release/20250115_pr_3554.pdf">India Meteorological Department</a>, <a href="https://india.mongabay.com/2018/02/assams-muga-silkworm-battles-climate-change/">Mongabay India</a>. The line itself: <a href="https://data.giss.nasa.gov/gistemp/">NASA GISTEMP v4</a>.</p>
+  <button type="button" data-close>Close</button>
+</dialog>
+<dialog class="info" id="acts" aria-labelledby="acts-t">
+  <h2 id="acts-t">About these numbers</h2>
+  <p>They are middle values from many studies, and the real range is wide. Someone who already lives without a car, or eats little meat, has less left to save. The studies lean towards richer countries, where people emit more to begin with.</p>
+  <p>A 2025 ranking by the World Resources Institute puts living without a car first as well, followed by flying less and clean energy at home. It also found that personal choices reach only about a tenth of their potential unless governments and companies make them easy. So voting and asking for better buses count too.</p>
+  <p>You may have seen an older chart, from 2017, with “have one fewer child” at 58.6 tonnes. That number counted the future emissions of children, grandchildren and so on, and researchers have criticised it since. I left it out.</p>
+  <p class="src">Sources: <a href="https://iopscience.iop.org/article/10.1088/1748-9326/ab8589">Ivanova et al., 2020</a>, <a href="https://www.wri.org/insights/climate-friendly-choices-ranked">WRI, 2025</a>, <a href="https://ui.adsabs.harvard.edu/abs/2018ERL....13f9501V/abstract">a published comment on the 2017 study</a>.</p>
+  <button type="button" data-close>Close</button>
+</dialog>
+<div class="low" id="low"><span>Raman Naik</span><div class="map"><canvas id="mini" aria-hidden="true"></canvas><div id="stops"></div></div></div>
 
-    <!-- Section: Career Strategy -->
-    <section id="strategy" class="py-20">
-        <div class="max-w-7xl mx-auto px-4">
-            <div class="mb-12 text-center">
-                <h2 class="text-3xl font-bold text-slate-900 mb-4">Strategic Decision Framework</h2>
-                <p class="text-slate-600 max-w-3xl mx-auto">
-                    In the Analog world, the line between academia and industry is beautifully blurred.
-                </p>
-            </div>
+<script>
+{
+/* One line. Every step of the story is a different signal, and the kayak rides whatever is there.
+   To add a chapter: add a <section class="step">, then one entry each in STEPS, SIGNAL and BODY. */
+const STEPS = [
+  { sky: '#f7b733', sea: '#0f5c63', ink: '#1c1b2e', boat: '#d7263d', line: '#fff4e2' },
+  { sky: '#f4935f', sea: '#1c5238', ink: '#2a1020', boat: '#fff1d6', line: '#fff1d6' },
+  { sky: '#dccdf0', sea: '#4d3c80', ink: '#221a3d', boat: '#e4452e', line: '#221a3d' },
+  { sky: '#0e4038', sea: '#072622', ink: '#f6f3d8', boat: '#ffb01f', line: '#ff8f6b' },
+  { sky: '#c93321', sea: '#7d1526', ink: '#fff3e2', boat: '#ffd35c', line: '#fff3e2' },
+  { sky: '#ffc6d2', sea: '#a81c50', ink: '#3a0a1f', boat: '#3a0a1f', line: '#3a0a1f' },
+  { sky: '#1a2470', sea: '#0b1036', ink: '#ffeccb', boat: '#ff5a3c', line: '#ffb01f' },
+  { sky: '#a9dcb4', sea: '#1b6442', ink: '#0c2a1d', boat: '#e4452e', line: '#ffffff' },
+  { sky: '#2b1030', sea: '#14081a', ink: '#ffe9d9', boat: '#ffd35c', line: '#ffe9d9' },
+  { sky: '#fbc926', sea: '#0f6b3c', ink: '#14230f', boat: '#d7263d', line: '#fffbe6' },
+  { sky: '#86dfdd', sea: '#06636f', ink: '#04282f', boat: '#e4352b', line: '#fff4e2' },
+];
+/* tonnes of CO2 equivalent saved per person per year, median values from Ivanova et al. 2020 */
+const ACTS = [['Live without a car', 2.0], ['Drive electric instead', 2.0], ['One long flight less', 1.7], ['Use renewable power', 1.6], ['Eat vegan', .9], ['Use a cleaner stove', .6], ['Eat vegetarian', .5], ['Waste less food', .1]];
+/* Add books, films and series here; the shelf redraws itself. */
+const SHELF = [
+  { name: 'Gitanjali', by: 'Rabindranath Tagore', state: 'Reading now', note: 'Poem by poem, using my Odia as a bridge to the Bengali.', c: '#e8175f', t: '#fff3e6', w: 58, h: 232 },
+  { name: 'Man’s Search for Meaning', by: 'Viktor Frankl', state: 'On my list', note: 'I keep returning to the question in its title.', c: '#f3e3c0', t: '#3a1a10', w: 50, h: 268 },
+  { name: 'The Odyssey', by: 'Christopher Nolan', state: 'Watched', note: 'What stayed with me was the loyalty between Odysseus and Penelope.', c: '#2f7fb8', t: '#ffffff', w: 66, h: 206 },
+  { name: 'Money Heist', by: 'Series', state: 'Watched', note: 'I have a weakness for mysteries, thrillers and detective stories.', c: '#ff7a3c', t: '#2b0c00', w: 48, h: 188 },
+];
+/* NASA GISTEMP v4, global land and ocean annual mean anomaly in units of 0.01 °C, 1880 to 2025 */
+const T = [-17,-9,-11,-17,-29,-34,-32,-36,-18,-11,-36,-23,-28,-31,-31,-23,-11,-11,-28,-18,-9,-16,-29,-37,-47,-26,-22,-38,-42,-48,-43,-44,-37,-35,-16,-14,-36,-46,-30,-28,-27,-19,-29,-27,-27,-22,-11,-22,-20,-36,-16,-9,-16,-29,-13,-20,-15,-3,0,-2,12,18,6,9,20,9,-7,-3,-11,-11,-17,-7,1,8,-13,-14,-19,5,6,3,-2,6,3,5,-20,-11,-6,-2,-8,5,3,-8,1,16,-7,-1,-10,18,7,16,26,32,14,31,16,12,18,32,39,27,45,41,22,23,31,45,33,47,61,38,39,54,63,62,54,68,64,67,55,66,73,61,65,68,75,90,101,92,85,98,101,85,89,117,128,119];
 
-            <div class="grid md:grid-cols-2 gap-12 items-center">
-                <div class="space-y-6">
-                    <div class="p-6 rounded-2xl bg-white border-l-4 border-[#b87333] shadow-sm">
-                        <h4 class="text-lg font-bold mb-2">The MS Route</h4>
-                        <p class="text-sm text-slate-500">Fast entry to the industrial design teams. Focus on becoming a "Super-User" of EDA tools and standard topologies.</p>
-                    </div>
-                    <div class="p-6 rounded-2xl bg-white border-l-4 border-slate-400 shadow-sm">
-                        <h4 class="text-lg font-bold mb-2">The Direct PhD Route</h4>
-                        <p class="text-sm text-slate-500">Highly recommended for IIT Delhi graduates. Stipend-based, tuition-free, and leads to Senior/Staff roles in R&D labs.</p>
-                    </div>
-                </div>
-                
-                <div class="bg-white p-8 rounded-3xl shadow-xl border border-slate-100">
-                    <h4 class="text-xl font-bold mb-6 text-center">Cost-Benefit: The Swiss Paradox</h4>
-                    <div class="chart-container">
-                        <canvas id="costChart"></canvas>
-                    </div>
-                    <p class="text-xs text-center text-slate-400 mt-4 italic">Example: Living costs in Switzerland vs. Tuition Fees</p>
-                </div>
-            </div>
-        </div>
-    </section>
+const $ = id => document.getElementById(id), cv = $('c'), g = cv.getContext('2d'), LAST = STEPS.length - 1, TAU = Math.PI * 2;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches, sin = Math.sin, cos = Math.cos;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, f) => a + (b - a) * f;
+const step = (a, b, v) => { v = clamp((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); };
+const near = (i, u) => step(i - .62, i - .38, u) * (1 - step(i + .38, i + .62, u));
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const blend = (a, b, f) => { a = rgb(a); b = rgb(b); return `rgb(${a.map((v, i) => Math.round(lerp(v, b[i], f)))})`; };
+const mixed = (key, U) => { const i = Math.floor(clamp(U, 0, LAST)); return blend(STEPS[i][key], STEPS[Math.min(LAST, i + 1)][key], step(.42, .58, U - i)); };
+const hash = n => { const x = sin(n * 127.1 + 3.7) * 43758.5453; return (x - Math.floor(x)) * 2 - 1; };
+const noise = x => { const i = Math.floor(x); return lerp(hash(i), hash(i + 1), step(0, 1, x - i)); };
+const RAMP = [[-.45, '#1d3f7d'], [-.2, '#3f86a8'], [0, '#a9c7a5'], [.25, '#f6d183'], [.6, '#ef7d33'], [.9, '#d62f27'], [1.25, '#8f0d2f']];
+const heat = v => { let i = 1; while (i < RAMP.length - 1 && v > RAMP[i][0]) i++; return blend(RAMP[i - 1][1], RAMP[i][1], clamp((v - RAMP[i - 1][0]) / (RAMP[i][0] - RAMP[i - 1][0]), 0, 1)); };
 
-    <!-- Footer -->
-    <footer class="py-12 bg-white border-t border-slate-100">
-        <div class="max-w-7xl mx-auto px-4 text-center">
-            <p class="text-sm text-slate-400">
-                The Analog Way © 2026 | Raman Naik
-            </p>
-        </div>
-    </footer>
+/* ---------- the signals; u is position along the journey, one unit per step ---------- */
+var span = 1; let Y0 = 7.67, Y1 = 8.33; const degrees = u => { const k = clamp((u - Y0) / (Y1 - Y0), 0, 1) * (T.length - 1), i = Math.floor(k); return lerp(T[i], T[Math.min(T.length - 1, i + 1)], k - i) / 100; };
+const SIGNAL = [
+  (u, t) => heard((u + .62) * 5.5) * (u < ampU ? .065 : .65 * step(ampU + .02 * span, ampU + .16 * span, u)), /* whatever goes in, ten times larger */
+  (u, t) => .34 * sin(u * 5.2 + .6) + .2 * sin(u * 11.7 + 2) + .05 * sin(u * 27),
+  (u, t) => .008 * sin(u * 40),
+  (u, t) => .5 * sin(u * 10.5 + t * .45),
+  (u, t) => lerp(.5, .22, step(3.7, 4.4, u)) * sin(u * 10.5 + t * .45),
+  (u, t) => lerp(.42 * noise(u * 70) + .22 * noise(u * 150 + 9), .46 * sin(u * 16), step(4.78, 5.22, u)),
+  (u, t) => .82 * step(loopU, loopU + span * .6, u) * sin(u * 44),
+  (u, t) => lerp(.6 + .06 * sin(u * 19), -.62 + .05 * sin(u * 30 - t * 1.4), step(7.09, 7.15, u)),
+  (u, t) => (degrees(u) - .35) * .92,
+  (u, t) => lerp(.95, -.55, step(8.72, 9.5, u)) + .05 * sin(u * 38) + .03 * sin(u * 71), /* the same line, bending down */
+  (u, t) => .3 * sin(u * 7 + t * .7) + .12 * sin(u * 15.5 - t * .9),
+];
+/* the visitor's own signal: cursor movement, remembered for a few seconds so it can travel along the line */
+const heardAt = new Float32Array(600); let headAt = 0, clock = 0, push = 0, voice = 0, lastMove = -9;
+function heard(d) { const k = clamp(d, 0, 9.9) * 60, i = Math.floor(k), n = heardAt.length; return lerp(heardAt[(headAt - i + n * 2) % n], heardAt[(headAt - i - 1 + n * 2) % n], k - i); }
+function listen(t, dt) { for (clock += Math.min(dt, .5); clock >= 1 / 60; clock -= 1 / 60) { const rest = step(1.2, 2.6, t - lastMove); push *= .965; voice += (clamp(push, -1, 1) * (1 - rest) + rest * .8 * sin((t - clock) * 3.4) - voice) * .16; headAt = (headAt + 1) % heardAt.length; heardAt[headAt] = voice; } }
+const line = (u, t) => { const v = clamp(u, 0, LAST), i = Math.floor(v), f = step(.34, .66, v - i), a = SIGNAL[i](u, t); return f <= 0 ? a : lerp(a, SIGNAL[Math.min(LAST, i + 1)](u, t), f); };
+const helix = u => step(2.42, 2.72, u) * (1 - step(3.62, 4.2, u));
 
-    <script>
-        const ctxCost = document.getElementById('costChart').getContext('2d');
-        new Chart(ctxCost, {
-            type: 'doughnut',
-            data: {
-                labels: ['Tuition Fee', 'Living Cost', 'Other'],
-                datasets: [{ data: [15, 80, 5], backgroundColor: ['#b87333', '#2d3748', '#e2e8f0'], borderWidth: 0 }]
-            },
-            options: { responsive: true, maintainAspectRatio: false }
-        });
-    </script>
+/* ---------- what hangs in the sky at each step ---------- */
+const ball = (x, y, R, c) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, Math.max(0, R), 0, TAU); g.fill(); };
+const BODY = [
+  (x, y, R, c) => ball(x, y, R, c),
+  (x, y, R, c) => ball(x, y + R * .5, R * 1.1, c),
+  (x, y, R, c, sky) => { ball(x, y, R, c); ball(x - R * .42, y - R * .14, R * .93, sky); },
+  (x, y, R, c, sky, ink, t) => {
+    g.strokeStyle = c; g.lineWidth = R * .07; g.beginPath(); for (let i = 0; i <= 90; i++) { const a = i / 90 * TAU, q = R * (1 + .035 * sin(a * 5 + t)); g.lineTo(x + q * cos(a), y + q * sin(a)); } g.closePath(); g.stroke();
+    ball(x + R * .16, y - R * .08, R * .4, c); ball(x + R * .24, y - R * .14, R * .13, sky);
+    [[-.55, .3, .13], [-.3, -.6, .1], [.5, .55, .15], [-.1, .66, .08], [-.66, -.15, .08]].forEach(([a, b, q]) => ball(x + a * R, y + b * R, q * R, ink));
+  },
+  (x, y, R, c, sky, ink, t, d) => { const s = R * clamp(.42 + d * .9, .1, .95), q = R * .72; ball(x - s, y, q, c); ball(x + s, y, q, c); ball(x - s, y, q * .34, sky); ball(x + s, y, q * .34, sky); },
+  (x, y, R, c) => { g.fillStyle = c; g.beginPath(); for (let i = 0; i <= 240; i++) { const a = i / 240 * TAU, q = R * (1 + step(.25, -.6, cos(a)) * .3 * noise(i * .62)); g.lineTo(x + q * cos(a), y + q * sin(a)); } g.fill(); },
+  (x, y, R, c) => { g.strokeStyle = c; g.lineWidth = R * .1; g.lineJoin = 'miter'; g.beginPath(); for (let i = 0; i <= 30; i++) { const a = i * Math.PI / 4 + Math.PI / 8, q = R * (.2 + i * .029); g.lineTo(x + q * cos(a), y + q * sin(a)); } g.stroke(); g.lineJoin = 'round'; },
+  (x, y, R, c, sky, ink, t) => { /* a leaf, turning a little in the wind */
+    g.translate(x, y); g.rotate(-.75 + .05 * sin(t * .8)); g.fillStyle = '#1b6442'; g.beginPath(); g.moveTo(-R * 1.15, 0); g.bezierCurveTo(-R * .6, -R * .95, R * .6, -R * .8, R * 1.2, 0); g.bezierCurveTo(R * .6, R * .8, -R * .6, R * .95, -R * 1.15, 0); g.fill();
+    g.strokeStyle = sky; g.lineWidth = R * .045; g.beginPath(); g.moveTo(-R * 1.5, 0); g.lineTo(R * .95, 0); for (let i = 0; i < 6; i++) { const a = R * (-.75 + i * .28), l = R * (.5 - Math.abs(i - 2) * .07); g.moveTo(a, 0); g.lineTo(a + l * .75, -l); g.moveTo(a, 0); g.lineTo(a + l * .75, l); } g.stroke();
+  },
+  (x, y, R, c, sky, ink, t) => { /* the Earth */
+    ball(x, y, R, '#f0653a'); g.strokeStyle = sky; g.lineWidth = R * .035; g.beginPath(); for (let i = 0; i < 4; i++) { const w = R * Math.abs(cos(t * .12 + i * Math.PI / 4)); g.moveTo(x + w, y); g.ellipse(x, y, w, R, 0, 0, TAU); } for (const k of [-.5, 0, .5]) { const w = R * Math.sqrt(1 - k * k); g.moveTo(x - w, y + k * R); g.lineTo(x + w, y + k * R); } g.stroke();
+  },
+  () => {}, /* the chart hangs here instead */
+  (x, y, R, c) => ball(x, y, R * 1.25, c),
+];
+
+/* ---------- geometry ---------- */
+let ampU = -.2, loopU = 5.6, floor = 0, W, H, dpr, base, amp, unit, bx, stepH = 1, gaps = [], gx = 20, signX = 0, signY = 0, signW = 0, U = 0, before = 0, paddle = 0, speed = 0;
+function measure() {
+  dpr = Math.min(2, devicePixelRatio || 1); W = document.documentElement.clientWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr;
+  const small = W < 640; span = clamp(W / 1150, .44, 1.2); Y1 = 8 + Math.min(.33, span * .47); Y0 = 16 - Y1; /* the whole climate record fits the screen */ floor = base = H * (small ? .68 : .67); ampU = small ? -span * .37 : -span * .22; loopU = 6 - span * (small ? .4 : .32); amp = H * (small ? .11 : .145); unit = clamp(W / 1250, .62, 1.1); bx = W * (small ? .36 : .5); stepH = document.querySelector('.step').offsetHeight;
+  gaps = [...document.querySelectorAll('.band')].map(b => b.getBoundingClientRect().bottom + scrollY); gx = parseFloat(getComputedStyle($('deep')).paddingLeft) * .5;
+  const q = document.querySelector('.sign span').getBoundingClientRect(); signX = q.left; signY = q.bottom + scrollY + 14; signW = q.width;
+  mini.width = mini.clientWidth * dpr; mini.height = 44 * dpr;
+}
+const worldU = x => U + (x / W - .5) * span, screenX = u => ((u - U) / span + .5) * W;
+
+/* ---------- things that live on the line ---------- */
+function kayak(x, y, a, col, ink) {
+  g.save(); g.translate(x, y); g.rotate(a); g.scale(unit, unit); g.lineCap = g.lineJoin = 'round';
+  g.fillStyle = ink; g.beginPath(); g.moveTo(-13, -10); g.quadraticCurveTo(-12, -42, 3, -42); g.quadraticCurveTo(14, -40, 13, -10); g.fill(); ball(5, -55, 10.5, ink);
+  const s = sin(paddle), c = cos(paddle), px = 14, py = -31, L = 47;
+  g.strokeStyle = ink; g.lineWidth = 6; g.beginPath(); g.moveTo(-1, -36); g.lineTo(px - 9 * c, py - 9 * s * .7); g.moveTo(3, -36); g.lineTo(px + 9 * c, py + 9 * s * .7); g.stroke();
+  g.lineWidth = 3.5; g.beginPath(); g.moveTo(px - L * c, py - L * s * .72); g.lineTo(px + L * c, py + L * s * .72); g.stroke();
+  g.fillStyle = col; for (const d of [-1, 1]) { g.save(); g.translate(px + d * L * c, py + d * L * s * .72); g.rotate(Math.atan2(s * .72, c)); g.beginPath(); g.ellipse(d * 7, 0, 13, 6, 0, 0, TAU); g.fill(); g.restore(); }
+  g.beginPath(); g.moveTo(-82, -15); g.quadraticCurveTo(-40, -9, 0, -10); g.quadraticCurveTo(45, -9, 86, -16); g.quadraticCurveTo(48, 12, 0, 12); g.quadraticCurveTo(-48, 12, -82, -15); g.fill();
+  g.restore();
+}
+function ridge(i, t, col, sky, sea) { /* paler hills behind the line */
+  for (const [k, f, up] of [[.28, 2.6, 1.15], [.5, 4.3, .75]]) {
+    g.fillStyle = blend(STEPS[i].sky, STEPS[i].sea, k); g.beginPath(); g.moveTo(-4, H);
+    for (let x = -4; x <= W + 8; x += 8) { const u = worldU(x) * .55 + U * .45, w = near(i, worldU(x)); g.lineTo(x, base + amp * 1.3 - w * amp * (1.3 + up + .42 * sin(u * f * 2.2 + i) + .16 * sin(u * f * 5.1))); } g.lineTo(W + 8, H); g.fill();
+  }
+}
+function trees(i, t) {
+  const gap = .034, c = blend(STEPS[i].sea, '#04150d', .25);
+  for (let n = Math.floor((i - .6) / gap); n * gap < i + .6; n++) {
+    const u = (n + hash(n) * .4) * gap, x = screenX(u); if (x < -60 || x > W + 60) continue;
+    const w = near(i, u); if (w < .05 || hash(n + 50) < -.35 || (i === 7 && u > 7.05 && u < 7.2)) continue;
+    const y = base - amp * line(u, t) + 3, s = unit * w * (26 + 20 * Math.abs(hash(n + 9))), kind = n % 3, sway = .03 * sin(t * 1.2 + n);
+    g.save(); g.translate(x, y); g.rotate(sway); g.fillStyle = g.strokeStyle = c; g.lineWidth = s * .1; g.lineCap = 'round'; g.beginPath(); g.moveTo(0, 2); g.lineTo(0, -s); g.stroke();
+    if (kind === 0) { g.beginPath(); g.ellipse(0, -s * 1.35, s * .36, s * .72, 0, 0, TAU); g.fill(); }
+    else if (kind === 1) { ball(-s * .22, -s * 1.05, s * .36, c); ball(s * .26, -s * 1.12, s * .4, c); ball(0, -s * 1.42, s * .4, c); }
+    else { g.lineWidth = s * .075; g.beginPath(); for (let k = 0; k < 7; k++) { const a = -Math.PI * (.05 + k * .15); g.moveTo(0, -s * 1.25); g.quadraticCurveTo(cos(a) * s * .5, -s * 1.25 + sin(a) * s * .65, cos(a) * s * .8, -s * 1.25 + sin(a) * s * .2 + s * .14); } g.moveTo(0, -s); g.lineTo(0, -s * 1.25); g.stroke(); }
+    g.restore();
+  }
+}
+function birds(i, t, ink) {
+  const w = near(i, U); if (w < .05) return; g.strokeStyle = ink; g.lineWidth = 2.5 * unit; g.globalAlpha = w;
+  for (let k = 0; k < 6; k++) { const x = W * (.5 + .08 * k + .03 * hash(k)) + 18 * sin(t * .2 + k), y = base - amp * 1.55 - 16 * k * hash(k + 5) * .5, z = unit * (13 + 4 * hash(k + 2)), f = z * (.35 + .35 * sin(t * 4.5 + k * 2)); g.beginPath(); g.moveTo(x - z, y - f); g.quadraticCurveTo(x - z * .3, y - f * .7, x, y); g.quadraticCurveTo(x + z * .3, y - f * .7, x + z, y - f); g.stroke(); } g.globalAlpha = 1;
+}
+/* the amplifier, in the symbol engineers draw for it */
+function amplifier(x, y, s, fill, edge, sign) {
+  g.save(); g.translate(x, y); g.lineJoin = 'round'; g.fillStyle = fill; g.strokeStyle = edge; g.lineWidth = Math.max(4, s * .1);
+  g.beginPath(); g.moveTo(-s * .62, -s * .82); g.lineTo(-s * .62, s * .82); g.lineTo(s * .86, 0); g.closePath(); g.stroke(); g.fill();
+  g.strokeStyle = sign; g.lineWidth = Math.max(2.5, s * .07); g.lineCap = 'round'; g.beginPath(); for (let i = 0; i <= 24; i++) { const k = i / 24; g.lineTo(-s * .42 + k * s * .72, s * (.04 + .26 * k * k) * sin(k * 13)); } g.stroke(); g.restore();
+}
+function circuits(t, ink, col, sky) {
+  const s = 50 * Math.max(.78, unit);
+  if (U < .6) { const x = screenX(ampU); amplifier(x, base, s, '#1c1b2e', '#fff4e2', '#ffc13d');
+    g.globalAlpha = 1 - step(.1, .4, U); g.fillStyle = '#fff4e2'; g.font = `600 ${W < 640 ? 15 : 17}px Hind, sans-serif`; g.textBaseline = 'top'; const y = base + s * 1.15;
+    g.textAlign = W < 640 ? 'left' : 'right'; g.fillText(W < 640 ? 'Small in' : 'Small signal in', W < 640 ? 18 : x - s * .75, y); g.textAlign = 'left'; g.fillText(W < 640 ? 'Large out' : 'Large signal out', x + s * (W < 640 ? 1.5 : 1), y + (W < 640 ? 26 : 0)); g.globalAlpha = 1; }
+  const w = near(6, U); if (w > .02) { /* an oscillator: the output is fed back to the input */
+    const x = screenX(loopU), top = base - s * 1.75, a = x - s * 1.25, b = x + s * 1.45; g.globalAlpha = w; g.strokeStyle = col; g.lineWidth = 4.5; g.lineJoin = 'round'; g.beginPath(); g.moveTo(b, base); g.arcTo(b, top, b - 20, top, 20); g.arcTo(a, top, a, top + 20, 20); g.lineTo(a, base); g.stroke();
+    if (!still) for (let k = 0; k < 3; k++) { const f = (t * .35 + k / 3) % 1, P = [[b, base], [b, top], [a, top], [a, base]], L = [base - top, b - a, base - top], sum = L[0] + L[1] + L[2]; let d = f * sum, i = 0; while (d > L[i] && i < 2) d -= L[i++]; const q = d / L[i]; ball(lerp(P[i][0], P[i + 1][0], q), lerp(P[i][1], P[i + 1][1], q), 6, '#fff4e2'); }
+    amplifier(x, base, s, '#ff5a3c', '#ffeccb', '#fff4e2'); g.globalAlpha = 1; }
+}
+function waterfall(t) {
+  const w = near(7, 7.12) * (Math.abs(U - 7) < 1.2 ? 1 : 0); if (!w) return;
+  const a = screenX(7.095), b = screenX(7.15); if (b < -80 || a > W + 80) return; const top = base - amp * .58, low = base + amp * .62;
+  g.strokeStyle = '#ffffff'; g.lineWidth = 3 * unit; g.setLineDash([26, 12]); for (let k = 0; k < 8; k++) { const x = lerp(a, b, .3 + k / 9); g.globalAlpha = .55 + .4 * Math.abs(hash(k)); g.lineDashOffset = -t * 130 - k * 17; g.beginPath(); g.moveTo(x - 10 * unit, top + 4 + k * 3); g.quadraticCurveTo(x + 6 * unit, top + 10, x + 8 * unit, low); g.stroke(); } g.setLineDash([]);
+  for (let k = 0; k < 7; k++) { g.globalAlpha = .3; ball(lerp(a, b, k / 5) + 8, low - 4 + 3 * sin(t * 3 + k), unit * (12 + 7 * Math.abs(hash(k + 4))), '#ffffff'); } g.globalAlpha = 1;
+}
+function lens(t, sky, sea, ink) { /* the flat year, seen up close */
+  const w = near(2, U); if (w < .02) return;
+  const R = Math.min(W * .2, H * .165) * (.6 + .4 * w), x = W * (W < 640 ? .74 : .77), y = base, grow = step(1.72, 2.12, U), root = '#ffe9c9';
+  g.save(); g.globalAlpha = step(0, .5, w); g.lineCap = 'round'; g.strokeStyle = ink; g.lineWidth = R * .17; g.beginPath(); g.moveTo(x + R * .74, y + R * .74); g.lineTo(x + R * 1.22, y + R * 1.22); g.stroke();
+  g.beginPath(); g.arc(x, y, R, 0, TAU); g.save(); g.clip(); g.fillStyle = '#f1e6ff'; g.fillRect(x - R, y - R, R * 2, R * 2); g.fillStyle = '#3a2a66'; g.beginPath(); g.moveTo(x - R, y + R); for (let k = 0; k <= 30; k++) g.lineTo(x - R + k / 15 * R, y - R * .02 + R * .035 * sin(k * .9 + U * 14)); g.lineTo(x + R, y + R); g.fill();
+  g.strokeStyle = root; g.lineWidth = R * .04; for (const [a, b, l] of [[0, .62, 1], [-.3, .48, .8], [.32, .5, .75], [-.5, .3, .5], [.55, .34, .45]]) { const f = clamp(grow * 1.6 - (1 - l), 0, 1); if (f) { g.beginPath(); g.moveTo(x, y + R * .24); g.quadraticCurveTo(x + a * R * .2, y + R * (.24 + b * .5 * f), x + a * R * f, y + R * (.24 + b * f)); g.stroke(); } }
+  const f = step(.35, 1, grow), hy = y + R * .16 - R * .72 * f; g.strokeStyle = '#2f8f57'; g.lineWidth = R * .06; g.beginPath(); g.moveTo(x, y + R * .2); g.quadraticCurveTo(x + R * .1, lerp(y, hy, .5), x, hy); g.stroke();
+  g.fillStyle = '#2f8f57'; for (const d of [-1, 1]) { g.save(); g.translate(x, hy); g.rotate(d < 0 ? Math.PI + .5 : -.5); g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(R * .1 * f, -R * .2 * f, R * .4 * f, -R * .16 * f, R * .5 * f, 0); g.bezierCurveTo(R * .4 * f, R * .1 * f, R * .1 * f, R * .1 * f, 0, 0); g.fill(); g.restore(); }
+  g.fillStyle = '#ffb01f'; g.beginPath(); g.ellipse(x, y + R * .2, R * .12, R * .085, .4, 0, TAU); g.fill(); g.restore();
+  g.strokeStyle = ink; g.lineWidth = R * .075; g.beginPath(); g.arc(x, y, R, 0, TAU); g.stroke(); g.restore();
+}
+
+/* ---------- under the surface ---------- */
+const DEPTH = [[0, '#06636f'], [1.2, '#055366'], [3, '#053a55'], [5.5, '#062541'], [8, '#061427']];
+const water = d => { d = clamp(d / H, 0, 8); let i = 1; while (i < DEPTH.length - 1 && d > DEPTH[i][0]) i++; return blend(DEPTH[i - 1][1], DEPTH[i][1], clamp((d - DEPTH[i - 1][0]) / (DEPTH[i][0] - DEPTH[i - 1][0]), 0, 1)); };
+function fish(x, y, s, d, c) { g.fillStyle = c; g.save(); g.translate(x, y); g.scale(s * d, s); g.beginPath(); g.moveTo(16, 0); g.quadraticCurveTo(4, -9, -10, -1); g.lineTo(-19, -8); g.lineTo(-16, 0); g.lineTo(-19, 8); g.lineTo(-10, 1); g.quadraticCurveTo(4, 9, 16, 0); g.fill(); g.restore(); }
+function below(t, dive, kx, ky) {
+  const light = 1 - step(.2, 2.6, dive / H);
+  if (light > 0) for (let i = 0; i < 6; i++) { const x = W * (.12 + i * .17) + 30 * sin(t * .25 + i), top = Math.max(-20, base - dive + 30), q = g.createLinearGradient(0, base - dive, 0, base - dive + H * 1.5); q.addColorStop(0, '#d8fff200'); q.addColorStop(.06, '#d8fff200'); q.addColorStop(.32, '#d8fff216'); q.addColorStop(1, '#d8fff200'); g.fillStyle = q; g.beginPath(); g.moveTo(x, top); g.lineTo(x + 46, top); g.lineTo(x + 150, H); g.lineTo(x - 40, H); g.fill(); }
+  /* schools of fish swimming in formation: the same wave again */
+  for (const [d, n, dir, sp, c] of [[0, 13, 1, 26, '#ffc65a'], [1, 17, -1, 20, '#7fd6c2'], [2, 11, 1, 30, '#ff8f7a'], [3, 15, -1, 16, '#9db7ff']]) {
+    const y = gaps[d] - scrollY; if (y < -120 || y > H + 120) continue; const run = W + n * 40 + 100, head = ((t * sp + d * 311) % run); g.globalAlpha = .5;
+    for (let i = 0; i < n; i++) { const p = head - i * 36, x = dir > 0 ? p - 40 : W + 40 - p; fish(x, y + 26 * sin(i * .62 - t * 1.4), .62 + .2 * hash(i + n), dir, c); } g.globalAlpha = 1;
+  }
+  for (let i = 0; i < 20; i++) { const y = H - ((t * (9 + 9 * Math.abs(hash(i))) + dive * .5 + 500 * i * .37) % (H + 60)), depth = y + dive - base; if (depth < 20) continue; g.globalAlpha = .28; g.strokeStyle = '#d8fff2'; g.lineWidth = 1.4; g.beginPath(); g.arc((i % 3 ? W * (.93 + .06 * hash(i + 70)) : gx * (.9 + .5 * hash(i + 70))) + 5 * sin(t + i), y, 2 + 3.5 * Math.abs(hash(i + 31)), 0, TAU); g.stroke(); } g.globalAlpha = 1;
+  /* the line does not end at the surface: it drops from the kayak and runs down beside everything below */
+  const end = signY - scrollY, sway = W < 720 ? 6 : 13;
+  g.strokeStyle = '#ffb01f'; g.lineWidth = W < 720 ? 3 : 4.5; g.beginPath(); let on = false;
+  for (let y = Math.max(-10, ky + 8); y <= H + 10; y += 5) { const s = y + dive - base; if (y > end - 60) break; const x = lerp(kx, gx, step(.02 * H, .36 * H, s)) + sway * step(.3 * H, .7 * H, s) * sin(s * .028 - t * .8); on ? g.lineTo(x, y) : g.moveTo(x, y); on = true; }
+  if (end < H + 200) {
+    const s = end - 60 + dive - base, x = gx + sway * sin(s * .028 - t * .8); g.lineTo(x, end - 60); g.bezierCurveTo(x + sway * .028 * 40 * cos(s * .028 - t * .8), end - 20, gx + 4, end, signX, end);
+    for (let k = 0; k <= 60; k++) g.lineTo(signX + k / 60 * signW, end + 7 * Math.pow(1 - k / 60, 1.5) * sin(k * .55 - t * 1.6) * Math.min(1, k / 6));
+  }
+  g.stroke();
+}
+
+/* ---------- frame ---------- */
+const steps = [...document.querySelectorAll('.step > div')], mini = $('mini'), mg = mini.getContext('2d'), stops = $('stops');
+function frame(ms) {
+  const t = still ? 0 : ms / 1000, dt = Math.min(1, (ms - before) / 1000); before = ms;
+  listen(t, dt);
+  const goal = clamp(scrollY / stepH, 0, LAST), prev = U, dive = Math.max(0, scrollY - LAST * stepH);
+  U = still || dive > 0 ? goal : U + (goal - U) * (1 - Math.exp(-dt * 5)); if (Math.abs(goal - U) < .0004) U = goal;
+  base = floor + H * (W < 640 ? .12 : .1) * near(9, U); /* make room for the chart */
+  speed = lerp(speed, (U - prev) / Math.max(dt, .004), .15); if (!still) paddle += dt * (1.1 + clamp(Math.abs(speed) * 14, 0, 9)) * (speed < -.02 ? -1 : 1);
+  const sky = mixed('sky', U), sea = mixed('sea', U), ink = mixed('ink', U), boat = mixed('boat', U), col = mixed('line', U), root = document.documentElement.style;
+  root.setProperty('--sky', sky); root.setProperty('--ink', ink);
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalAlpha = 1; g.lineCap = g.lineJoin = 'round';
+  const wet = step(LAST - .45, LAST - .05, U), grad = () => { const q = g.createLinearGradient(0, 0, 0, H); for (let i = 0; i <= 6; i++) q.addColorStop(i / 6, water(i / 6 * H + dive - base)); return q; };
+  let kx = bx, ky = -dive;
+  if (dive < base + amp * 1.2) {
+    g.fillStyle = sky; g.fillRect(0, 0, W, H); g.save(); g.translate(0, -dive);
+    const mid = W < 900, small = W < 560, sx = lerp(W * .86, W * .7, U / LAST), sy = H * (.33 - .07 * sin(U / LAST * Math.PI)), SR = Math.min(W, H) * (mid ? .115 : .16), last = Math.floor(clamp(U, 0, LAST));
+    for (const i of last === LAST ? [LAST] : [last, last + 1]) {
+      const k = i === last ? 1 - step(.3, .5, U - last) : step(.5, .7, U - last); if (k <= 0) continue;
+      g.save(); g.globalAlpha = k; BODY[i](small ? W * .8 : mid ? W * .85 : sx, i === LAST ? base - amp * .1 : small ? base - amp - SR * 1.15 : sy, SR * (.8 + .2 * k), i === 1 ? '#ffd35c' : boat, sky, ink, t, U - i); g.restore();
+    }
+    for (const i of [1, 7]) if (Math.abs(U - i) < 1.25) ridge(i, t);
+    birds(1, t, ink); birds(7, t, ink);
+    const pts = []; for (let x = -4; x <= W + 4; x += 2) { const u = worldU(x), y = line(u, t), k = helix(u); pts.push([x, base - amp * y, k, k > 0 ? base - amp * lerp(y, .5 * sin(u * 10.5 + t * .45 + 2.75), k) : 0]); }
+    for (const i of [1, 7]) if (Math.abs(U - i) < 1.25) trees(i, t);
+    g.beginPath(); g.moveTo(-4, H + dive); for (const [x, y, k] of pts) g.lineTo(x, lerp(y, base + amp * 1.25, step(0, 1, k))); g.lineTo(W + 4, H + dive); g.closePath(); g.fillStyle = sea; g.fill();
+    if (wet > 0) { g.save(); g.clip(); g.translate(0, dive); g.globalAlpha = wet; g.fillStyle = grad(); g.fillRect(0, 0, W, H); g.restore(); }
+    /* every year of the climate record is one stripe of colour */
+    const cl = near(8, U); if (cl > 0) { const n = T.length; for (let i = 0; i < n; i++) { const a = screenX(lerp(Y0, Y1, i / n)), b = screenX(lerp(Y0, Y1, (i + 1) / n)); if (b < 0 || a > W) continue; const y = base - amp * line(lerp(Y0, Y1, (i + .5) / n), t); g.globalAlpha = cl; g.fillStyle = heat(T[i] / 100); g.fillRect(a, y, b - a + .6, base + amp * 1.05 - y); }
+      g.globalAlpha = cl; g.fillStyle = ink; g.font = '500 16px Hind, sans-serif'; g.textBaseline = 'top'; g.fillText('1880', screenX(Y0), base + amp * 1.05 + 9); g.textAlign = 'right'; g.fillText('2025', screenX(Y1), base + amp * 1.05 + 9); g.textAlign = 'center'; g.fillText('One stripe a year. Data: NASA', screenX(8), base + amp * 1.05 + 9); g.textAlign = 'left'; g.globalAlpha = 1; }
+    const gapU = .046; g.lineWidth = 3.5;
+    for (let i = Math.ceil(worldU(0) / gapU); i * gapU < worldU(W); i++) { const x = screenX(i * gapU), p = pts[clamp(Math.round((x + 4) / 2), 0, pts.length - 1)]; if (p[2] < .02) continue; g.globalAlpha = p[2] * .8; g.strokeStyle = ['#ffb01f', '#7fd6b0', '#f25c78', '#a9b8ff'][((i % 4) + 4) % 4]; g.beginPath(); g.moveTo(x, p[1]); g.lineTo(x, p[3]); g.stroke(); }
+    g.strokeStyle = '#7fd6b0'; g.lineWidth = 6.5 * Math.max(.8, unit); g.lineCap = 'butt';
+    for (let i = 1; i < pts.length; i += 3) { if (pts[i][2] < .02) continue; const q = pts[Math.min(pts.length - 1, i + 3)]; g.globalAlpha = pts[i][2]; g.beginPath(); g.moveTo(pts[i][0], pts[i][3]); g.lineTo(q[0], q[3] || q[1]); g.stroke(); }
+    g.globalAlpha = 1; g.lineCap = 'round';
+    waterfall(t);
+    g.strokeStyle = col; g.lineWidth = 6.5 * Math.max(.8, unit); g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke();
+    circuits(t, ink, col, sky); lens(t, sky, sea, ink);
+    const hw = 46 * unit, avg = c => { let q = 0; for (let i = -4; i <= 4; i++) q += line(worldU(c + i * hw / 6), t); return base - amp * q / 9; }, yl = avg(bx - hw), yr = avg(bx + hw);
+    ky = (yl + yr) / 2 - 3 - dive; kayak(bx, ky + dive, clamp(Math.atan2(yr - yl, hw * 2) * .8, -.42, .42), boat, ink); g.restore();
+  } else { g.fillStyle = grad(); g.fillRect(0, 0, W, H); }
+  if (dive > 0) below(t, dive, kx, ky);
+
+  steps.forEach((el, i) => { const o = 1 - step(.16, .4, Math.abs(U - i)), show = o > .01 && dive < H; el.style.opacity = o; el.style.visibility = show ? 'visible' : 'hidden'; el.style.transform = `translateY(${(still ? 0 : (i - U) * 46) - (i === LAST ? dive : 0)}px)`; });
+  $('head').style.transform = $('low').style.transform = `translateY(${-dive}px)`; $('low').style.opacity = 1 - clamp(dive / (H * .12), 0, 1); $('head').style.visibility = $('low').style.visibility = dive < H ? 'visible' : 'hidden';
+
+  /* the whole journey again, small */
+  const mw = mini.clientWidth; mg.setTransform(dpr, 0, 0, dpr, 0, 0); mg.clearRect(0, 0, mw, 44); mg.lineCap = mg.lineJoin = 'round'; const my = u => 22 - 11 * line(u, 0), mx = u => 8 + (u + .5) / (LAST + 1) * (mw - 16);
+  mg.strokeStyle = '#fff4e2'; for (const [to, a] of [[LAST + .5, .4], [U, 1]]) { mg.globalAlpha = a; mg.lineWidth = 2; mg.beginPath(); for (let u = -.5; u <= to; u += .012) mg.lineTo(mx(u), my(u)); mg.stroke(); }
+  mg.globalAlpha = 1; mg.fillStyle = '#ffb01f'; mg.beginPath(); mg.arc(mx(U), my(U), 6, 0, TAU); mg.fill();
+  requestAnimationFrame(frame);
+}
+
+/* ---------- small pieces ---------- */
+let lastY = null;
+addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; if (lastY !== null) { push = clamp(push + (lastY - e.clientY) / 60, -1.2, 1.2); if (Math.abs(lastY - e.clientY) > 0) lastMove = performance.now() / 1000; } lastY = e.clientY; }, { passive: true });
+for (let i = 0; i < heardAt.length; i++) heardAt[i] = .8 * sin(i / 60 * 3.4); /* a wave is already on its way when the page opens */
+ACTS.forEach(([name, v]) => { const li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('i'); a.textContent = name; b.textContent = v.toFixed(1); b.style.setProperty('--v', v); li.append(a, b); $('bars').append(li); });
+document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => $(b.dataset.open).showModal()));
+document.querySelectorAll('dialog.info').forEach(d => d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); }));
+steps.forEach((el, i) => { const b = document.createElement('button'); b.setAttribute('aria-label', el.querySelector('h1, h2').textContent); b.title = b.getAttribute('aria-label'); b.addEventListener('click', () => scrollTo({ top: i * stepH, behavior: still ? 'auto' : 'smooth' })); stops.append(b); });
+function takeDown(i) { const q = SHELF[i], h = document.createElement('h3'), s = document.createElement('span'), p = document.createElement('p'); h.textContent = q.name; s.className = 'state'; s.textContent = `${q.by}. ${q.state}`; p.textContent = q.note; $('book').replaceChildren(h, s, p); [...$('shelf').children].forEach((b, j) => b.setAttribute('aria-pressed', i === j)); }
+SHELF.forEach((q, i) => { const b = document.createElement('button'); b.textContent = q.name; b.style.cssText = `background:${q.c};color:${q.t};width:${q.w}px;height:${q.h}px`; b.addEventListener('click', () => takeDown(i)); $('shelf').append(b); });
+takeDown(0);
+$('hum').setAttribute('d', Array.from({ length: 200 }, (_, i) => `${i ? 'L' : 'M'}${4 + i * 1.97} ${(55 + 46 * step(0, 130, i) * sin(i * .33)).toFixed(1)}`).join(''));
+addEventListener('resize', measure); document.fonts.ready.then(measure); new ResizeObserver(measure).observe($('deep')); measure(); U = clamp(scrollY / stepH, 0, LAST);
+requestAnimationFrame(ms => { before = ms; frame(ms); });
+}
+</script>
 </body>
 </html>
