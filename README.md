@@ -8,6 +8,6 @@ The personal site of Raman Naik: circuits, writing, reading, travel and nature.
 - `writing/`: one folder per post. The words live in `post.md`, the photos in `photos/`.
 - `research-map/`: the original page of this site, comparing labs and universities for analog IC design.
 
-Climate data: NASA GISTEMP v4. Climate action estimates: Ivanova et al., 2020 (CC BY 4.0).
+Climate data: NASA GISTEMP v4. Climate action estimates: World Resources Institute, October 2025, based on Ivanova et al., 2020.
 
 Code is under the MIT License. Words and photographs are by Raman Naik.

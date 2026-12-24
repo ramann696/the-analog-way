@@ -40,7 +40,7 @@
   .bars li { display: grid; grid-template-columns: minmax(0, 12.6rem) minmax(0, 1fr); gap: .8rem; align-items: center; line-height: 1.15; font-weight: 500; font-size: 1.0625rem; }
   .bars li > span:first-child { text-align: right; }
   .bars i { display: flex; align-items: center; font-style: normal; font-weight: 600; gap: .5rem; }
-  .bars i::before { content: ""; height: clamp(15px, 3vh, 26px); width: calc((100% - 2.6rem) * var(--v) / 2); background: #0f6b3c; border-radius: 0 3px 3px 0; }
+  .bars i::before { content: ""; height: clamp(15px, 3vh, 26px); width: calc((100% - 2.6rem) * var(--v) / 2.1); background: #0f6b3c; border-radius: 0 3px 3px 0; }
   .acts .note { font-size: .9375rem; line-height: 1.35; margin-top: .7rem; max-width: none; }
   dialog.info { margin: auto; border: 0; padding: clamp(1.4rem, 4vw, 2.6rem); width: min(44rem, 94vw); max-height: 90dvh; overflow: auto; background: #fffbe9; color: #20101f; }
   dialog.info::backdrop { background: #12061acc; }
@@ -149,7 +149,7 @@
       <div><h2>We can bend the line</h2><p>One person is a small signal too. Here is how much each choice keeps out of the air.</p>
         <button class="more" type="button" data-open="acts">About these numbers</button></div>
       <div><ul class="bars" id="bars" aria-label="Tonnes of CO2 equivalent saved per person each year"></ul>
-        <p class="note">Tonnes of CO₂ per person, each year. Middle estimates of 53 studies (Ivanova et al., 2020).</p></div>
+        <p class="note">Tonnes of CO₂ per person, each year. Averages from 47 studies (WRI, 2025).</p></div>
     </div>
   </div></section>
   <section class="step" id="open"><div>
@@ -230,10 +230,10 @@
 </dialog>
 <dialog class="info" id="acts" aria-labelledby="acts-t">
   <h2 id="acts-t">About these numbers</h2>
-  <p>They are middle values from many studies, and the real range is wide. Someone who already lives without a car, or eats little meat, has less left to save. The studies lean towards richer countries, where people emit more to begin with.</p>
-  <p>A 2025 ranking by the World Resources Institute puts living without a car first as well, followed by flying less and clean energy at home. It also found that personal choices reach only about a tenth of their potential unless governments and companies make them easy. So voting and asking for better buses count too.</p>
-  <p>You may have seen an older chart, from 2017, with “have one fewer child” at 58.6 tonnes. That number counted the future emissions of children, grandchildren and so on, and researchers have criticised it since. I left it out.</p>
-  <p class="src">Sources: <a href="https://iopscience.iop.org/article/10.1088/1748-9326/ab8589">Ivanova et al., 2020</a>, <a href="https://www.wri.org/insights/climate-friendly-choices-ranked">WRI, 2025</a>, <a href="https://ui.adsabs.harvard.edu/abs/2018ERL....13f9501V/abstract">a published comment on the 2017 study</a>.</p>
+  <p>These are eight of the nineteen choices ranked by the World Resources Institute in October 2025. They are averages from 47 studies, and the real range is wide. Someone who already lives without a car, or eats little meat, has less left to save. For scale, the average person emits about 6.3 tonnes a year.</p>
+  <p>The same institute found that personal choices reach only about a tenth of their potential unless governments and companies make them easy. So voting and asking for better buses count too.</p>
+  <p>You may have seen an older chart, from 2017, with “have one fewer child” at 58.6 tonnes. The 2025 ranking does not include it. The old number counted the future emissions of children, grandchildren and so on, and researchers have criticised that way of counting.</p>
+  <p class="src">Sources: <a href="https://www.wri.org/insights/climate-friendly-choices-ranked">WRI, 2025</a>, based on <a href="https://iopscience.iop.org/article/10.1088/1748-9326/ab8589">Ivanova et al., 2020</a>; <a href="https://ui.adsabs.harvard.edu/abs/2018ERL....13f9501V/abstract">a published comment on the 2017 study</a>.</p>
   <button type="button" data-close>Close</button>
 </dialog>
 <div class="low" id="low"><span>Raman Naik</span><div class="map"><canvas id="mini" aria-hidden="true"></canvas><div id="stops"></div></div></div>
@@ -255,8 +255,8 @@ const STEPS = [
   { sky: '#fbc926', sea: '#0f6b3c', ink: '#14230f', boat: '#d7263d', line: '#fffbe6' },
   { sky: '#86dfdd', sea: '#06636f', ink: '#04282f', boat: '#e4352b', line: '#fff4e2' },
 ];
-/* tonnes of CO2 equivalent saved per person per year, median values from Ivanova et al. 2020 */
-const ACTS = [['Live without a car', 2.0], ['Drive electric instead', 2.0], ['One long flight less', 1.7], ['Use renewable power', 1.6], ['Eat vegan', .9], ['Use a cleaner stove', .6], ['Eat vegetarian', .5], ['Waste less food', .1]];
+/* tonnes of CO2 equivalent saved per person per year, average values from WRI, October 2025, based on Ivanova et al. 2020 */
+const ACTS = [['Live without a car', 2.1], ['Fly less', 1.27], ['Renewable home power', 1.13], ['Electric or hybrid car', 1.12], ['Eat vegan', .91], ['Walk, cycle, take a bus', .88], ['Eat vegetarian', .52], ['Waste less food', .33]];
 /* Add books, films and series here; the shelf redraws itself. */
 const SHELF = [
   { name: 'Gitanjali', by: 'Rabindranath Tagore', state: 'Reading now', note: 'Poem by poem, using my Odia as a bridge to the Bengali.', c: '#e8175f', t: '#fff3e6', w: 58, h: 232 },
