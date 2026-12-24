@@ -38,6 +38,11 @@ Muga worms live outdoors, on living trees. The farm grows two of them, *som* and
 ![A pruned som tree, with many stems from one stump.](photos/pruned-som.webp)
 ![Rows of lime-washed trunks.](photos/som-rows-limewash.webp)
 
+When the worms have stripped one tree, people carry them to a fresh one on a triangular bamboo tray.
+
+![Som leaves up close, the food of Muga worms.](photos/som-foliage.webp)
+![From a poster in the museum: moving grown Muga worms on a bamboo tray.](photos/transfer-tray-poster-swift.webp)
+
 Eri worms eat castor leaves, and mulberry worms eat mulberry. Both grow here too.
 
 ![A young castor plant, food for Eri.](photos/castor-plant.webp)
@@ -87,14 +92,20 @@ I study electrical engineering, so I looked closely at the machines. Several gen
 There are two different jobs here. **Reeling** unwinds a thread that is already continuous, so it needs hot water and patience. **Spinning** makes a thread out of short fibres, so it has to pull and twist. One of the spinning machines runs on a bicycle wheel.
 
 ![The oldest way: cook the cocoons in a pan, and wind the thread by hand.](photos/pan-and-bhir.webp)
+![The same job on a museum poster: hands drawing thread from cocoons in a hot pan.](photos/hand-reeling-poster.webp)
+
 ![A Muga reeling machine, worked by foot. It draws four threads at once.](photos/muga-reeling-machine.webp)
 ![An Eri spinning machine, with a bicycle wheel at its heart and a tuft of Eri ready on top.](photos/eri-spinning-machine.webp)
-![Rows of spindles on the big twisting machine, where threads become strong enough for a loom.](photos/twisting-machine-spindles.webp)
+
+![The big twisting machine. The Sualkuchi Twisting Plant is named after this step.](photos/twisting-machine.webp)
+![Its rows of spindles, where threads become strong enough for a loom.](photos/twisting-machine-spindles.webp)
+![The re-reeling machine, which winds thread into hanks.](photos/rereeling-machine.webp)
 
 I touched the yarns, and the difference is clear. Reeled Muga is fine, smooth and shiny. Eri is hairy and soft.
 
-![Three hanks on one machine: fine Muga, hairy Eri, and a messy golden one that I could not identify.](photos/three-hanks.webp)
+![Three hanks on the re-reeling machine: fine Muga, hairy Eri, and a messy golden one that I could not identify.](photos/three-hanks.webp)
 ![Eri yarn on both sides, and a fine golden thread in the middle.](photos/bobbins.webp)
+![A folding bamboo frame that holds a hank while the yarn is wound off.](photos/bamboo-swift.webp)
 ![Every kind of yarn in one box.](photos/yarn-specimen-box.webp)
 
 ## The cloth
