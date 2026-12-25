@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+  @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .5s; } }
   :root { --ground: #fffefb; --ink: #2b0c14; --red: #a8152d; --muga: #e0a128; --gutter: clamp(1.25rem, 5vw, 5rem); }
   * { box-sizing: border-box; margin: 0; min-width: 0; }
   body { background: var(--ground); color: var(--ink); font: 400 1.1875rem/1.65 Hind, "Segoe UI", sans-serif; }

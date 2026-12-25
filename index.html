@@ -24,13 +24,33 @@
 
   /* the story: scroll moves the line sideways, the words stay in place */
   header { position: fixed; z-index: 3; inset: 0 0 auto; height: 76px; padding-inline: var(--gutter); display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
-  header a { min-height: 44px; display: flex; align-items: center; }
+  header a, header button { min-height: 44px; display: flex; align-items: center; font-weight: 600; }
+  header div { display: flex; gap: clamp(1rem, 3vw, 2rem); } header button { text-decoration: underline; text-underline-offset: 4px; }
+  .go { display: flex; flex-wrap: wrap; gap: .2rem .8rem; align-items: center; } .go .more { margin-top: 1.1rem; min-height: 48px; }
+  body.grabbing, body.grabbing * { cursor: grabbing !important; user-select: none; }
+  /* the game */
+  dialog.ride { position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 0; background: none; color: var(--ink); overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline: 0; }
+  dialog.ride::backdrop { background: none; }
+  .ride [hidden] { display: none !important; }
+  .ride .card { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: min(38rem, 92vw); max-height: 94dvh; overflow: auto; background: #fffbe9; color: #20101f; padding: clamp(1.3rem, 4vw, 2.4rem); }
+  .ride .card h2 { font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1; margin-bottom: .7rem; } .ride .card p + p { margin-top: .6rem; }
+  .ride .finish canvas { display: block; width: 100%; height: auto; margin-block: 1rem .8rem; }
+  .ride .row { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.2rem; }
+  .ride button { min-height: 48px; padding: .15rem 1.3rem 0; border: 2px solid currentColor; border-radius: 99px; font-weight: 600; } .ride .row button:first-child { background: #20101f; color: #fffbe9; border-color: #20101f; }
+  .ride .hud { position: absolute; inset: 0 0 auto; padding: clamp(1rem, 4vh, 2.4rem) var(--gutter); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem 1rem; align-items: start; pointer-events: none; }
+  .ride .hud .row { margin: 0; } .ride .hud button { pointer-events: auto; min-height: 44px; } .ride .hud .row button:first-child { background: none; color: inherit; border-color: currentColor; }
+  .ride .name { font-weight: 600; padding-top: .55rem; } .ride .ask { grid-column: 1 / -1; font: 400 clamp(1.7rem, 4.6vw, 3.4rem)/1.06 "Rozha One", serif; max-width: 19ch; text-wrap: balance; }
+  .ride .won .ask { animation: arrive .7s both; } @keyframes arrive { from { opacity: 0; translate: 0 14px; } }
+  .ride .hud [data-mine] { grid-column: 1 / -1; justify-self: start; background: var(--ink); color: var(--sky); border-color: var(--ink); min-height: 48px; }
+  .ride .dots { position: absolute; top: calc(100dvh - 2.4rem); left: 50%; translate: -50% 0; display: flex; gap: .7rem; } .ride .dots i { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--cream); } .ride .dots i.on { background: var(--cream); }
+  #story, #story *, canvas#c { touch-action: pan-y; } /* sideways swipes are ours, up and down stay with the browser */
   .step { height: 115vh; scroll-snap-align: start; }
   .step:last-child { height: 100vh; }
   .step > div { position: fixed; z-index: 2; top: clamp(84px, 13vh, 140px); left: 0; right: 0; padding-inline: var(--gutter); opacity: 0; visibility: hidden; }
   .step h1, .step h2 { font-size: clamp(2.25rem, 5.6vw, 4.75rem); line-height: 1.02; max-width: 15ch; margin-bottom: .9rem; }
   .step p { max-width: 45ch; text-wrap: pretty; }
-  .touch { display: none; } @media (hover: none) { .touch { display: inline; } .hover { display: none; } }
+  .touch { display: none; } @media (hover: none) { .touch { display: revert; } .hover { display: none; } }
+  [hidden] { display: none !important; }
   .more { min-height: 44px; margin-top: .7rem; padding: .15rem 1.2rem 0; border: 2px solid currentColor; border-radius: 99px; font-weight: 600; }
   .more:hover { background: var(--ink); color: var(--sky); }
   /* the chart of what one person can change */
@@ -49,10 +69,26 @@
   dialog.info p + p { margin-top: .9rem; } dialog.info .src { font-size: .9375rem; margin-top: 1.4rem; }
   dialog.info button { min-height: 44px; margin-top: 1.4rem; padding: .15rem 1.4rem 0; border-radius: 99px; background: #20101f; color: #fffbe9; font-weight: 600; }
   .dive { display: inline-flex; align-items: center; min-height: 48px; margin-top: 1.1rem; padding: .15rem 1.4rem 0; border-radius: 99px; background: var(--ink); color: var(--sky); font-weight: 600; text-decoration: none; }
-  .low { position: fixed; z-index: 3; inset: auto 0 clamp(.9rem, 3.5vh, 2.2rem); padding-inline: var(--gutter); display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; color: var(--cream); font-weight: 500; pointer-events: none; }
-  .map { position: relative; width: min(330px, 58vw); height: 44px; pointer-events: auto; }
+  .low { position: fixed; z-index: 3; inset: auto 0 clamp(.9rem, 3.5vh, 2.2rem); padding-inline: var(--gutter); display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem; color: var(--cream); font-weight: 500; pointer-events: none; }
+  .where { width: min(380px, 60vw); } .where p { text-align: right; line-height: 1.25; font-size: 1rem; min-height: 2.5em; display: flex; flex-direction: column; justify-content: flex-end; } .where b { font-weight: 600; }
+  .map { position: relative; width: 100%; height: 58px; pointer-events: auto; }
   .map canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
   .map div { position: absolute; inset: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
+
+  /* nothing cuts: pages cross-fade, skipping the story lets the water rise, sections surface as you reach them */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .5s; }
+    .rising::view-transition-old(root) { animation: none; } .rising::view-transition-new(root) { animation: rise 1.5s both; animation-timing-function: cubic-bezier(.5, .1, .8, .6); mix-blend-mode: normal; }
+    @keyframes rise { from { animation-timing-function: cubic-bezier(.55, 0, .85, .6); clip-path: polygon(0% 104.0%, 5% 105.6%, 10% 106.9%, 15% 107.4%, 20% 107.1%, 25% 106.0%, 30% 104.4%, 35% 102.7%, 40% 101.4%, 45% 100.7%, 50% 100.8%, 55% 101.7%, 60% 103.2%, 65% 104.8%, 70% 106.3%, 75% 107.2%, 80% 107.3%, 85% 106.6%, 90% 105.3%, 95% 103.6%, 100% 102.0%, 100% 120%, 0% 120%); } 50% { animation-timing-function: cubic-bezier(.15, .4, .45, 1); clip-path: polygon(0% 51.8%, 5% 50.1%, 10% 48.5%, 15% 47.2%, 20% 46.6%, 25% 46.9%, 30% 47.9%, 35% 49.4%, 40% 51.1%, 45% 52.5%, 50% 53.3%, 55% 53.3%, 60% 52.4%, 65% 51.0%, 70% 49.3%, 75% 47.8%, 80% 46.8%, 85% 46.6%, 90% 47.3%, 95% 48.6%, 100% 50.3%, 100% 120%, 0% 120%); } to { clip-path: polygon(0% -8.0%, 5% -6.9%, 10% -5.3%, 15% -3.6%, 20% -2.3%, 25% -1.6%, 30% -1.8%, 35% -2.8%, 40% -4.3%, 45% -6.0%, 50% -7.4%, 55% -8.3%, 60% -8.3%, 65% -7.5%, 70% -6.1%, 75% -4.4%, 80% -2.9%, 85% -1.9%, 90% -1.6%, 95% -2.2%, 100% -3.5%, 100% 120%, 0% 120%); } }
+    dialog.info[open] { animation: open .4s cubic-bezier(.2, .8, .2, 1); } dialog.info[open]::backdrop { animation: veil .4s; }
+    @keyframes open { from { opacity: 0; translate: 0 24px; } } @keyframes veil { from { opacity: 0; } }
+    @supports (animation-timeline: view()) {
+      .band > h2, .band > .lead, .work > article, .essays li, .shelf, .out > *, #about > p:not(.sign) { animation: surface both cubic-bezier(.2, .7, .2, 1); animation-timeline: view(); animation-range: entry 5% entry 95%; }
+      .work > .main { animation-range: entry 0% entry 45%; }
+      @keyframes surface { from { opacity: 0; translate: 0 56px; } }
+    }
+  }
 
   /* below the surface */
   #deep { position: relative; z-index: 2; color: var(--cream); padding: 6vh var(--gutter) 12vh calc(var(--gutter) + clamp(1.6rem, 6vw, 6rem)); }
@@ -103,7 +139,7 @@
 </head>
 <body>
 <canvas id="c" aria-hidden="true"></canvas>
-<header id="head"><span>The Analog Way</span><a href="#work">Skip the story</a></header>
+<header id="head"><span>The Analog Way</span><div><button type="button" data-ride>Play</button><a href="#deep">Skip the story</a></div></header>
 
 <main>
 <div id="story">
@@ -155,7 +191,7 @@
   <section class="step" id="open"><div>
     <h2>Open water</h2>
     <p>In Lakshadweep I kayaked and swam, and loved it. My BTech ends in May 2027, and higher studies come next. The rest of me is below the surface.</p>
-    <a class="dive" href="#work">Dive in</a>
+    <div class="go"><a class="dive" href="#work">Dive in</a><button class="more" type="button" data-ride>Play six waves</button></div>
   </div></section>
 </div>
 
@@ -168,7 +204,7 @@
     <div class="work">
       <article class="main">
         <div><span class="state">Working on it now</span><h3>An oscillator that keeps its note pure</h3><p>My BTech project: a CMOS oscillator based on series resonance. Every real oscillator wavers a little. I am trying to understand where that wavering comes from, and to make less of it.</p></div>
-        <svg viewBox="0 0 400 110" aria-hidden="true"><path id="hum" fill="none" stroke="#7a2a00" stroke-width="5" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 400 110" aria-hidden="true"><path id="hum" fill="none" stroke="#7a2a00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </article>
       <article><h3>My first <span style="white-space:nowrap">low-noise</span> amplifier</h3><p>It hears a faint Wi-Fi signal at 5.5 GHz without adding much noise of its own. Designed in 65 nm CMOS, as a schematic.</p></article>
       <article><h3>A loop that locks on</h3><p>A 2.4 GHz phase-locked loop: it chases a steady reference until the two move together. Designed and simulated in Cadence.</p></article>
@@ -211,7 +247,7 @@
 
   <section class="band" id="about">
     <h2>About</h2>
-    <p>I am a final-year Electrical Engineering student at IIT Delhi, working on analog and radio-frequency circuits. I care about nature, philosophy, books, and asking better questions.</p>
+    <p>I am a final-year Electrical Engineering student at IIT Delhi, working on analog and radio-frequency circuits. I care about analog electronics and nature, about philosophy, psychology and human consciousness, and about asking better questions.</p>
     <p>I finish in May 2027 and go on to higher studies.</p>
     <p class="sign"><span>Raman Naik</span></p>
   </section>
@@ -236,7 +272,21 @@
   <p class="src">Sources: <a href="https://www.wri.org/insights/climate-friendly-choices-ranked">WRI, 2025</a>, based on <a href="https://iopscience.iop.org/article/10.1088/1748-9326/ab8589">Ivanova et al., 2020</a>; <a href="https://ui.adsabs.harvard.edu/abs/2018ERL....13f9501V/abstract">a published comment on the 2017 study</a>.</p>
   <button type="button" data-close>Close</button>
 </dialog>
-<div class="low" id="low"><span>Raman Naik</span><div class="map"><canvas id="mini" aria-hidden="true"></canvas><div id="stops"></div></div></div>
+<dialog class="ride" id="ride" aria-label="Six waves, a small game" tabindex="-1">
+  <div class="card calm">
+    <h2>Six waves</h2>
+    <p>Six short puzzles, one for each part of the line. Every one is played differently, and every one is something real circuits do.</p>
+    <p>It is better with sound: you can hear when a wave comes right.</p>
+    <div class="row"><button type="button" data-start>Start with sound</button><button type="button" data-quiet>Start quietly</button><button type="button" data-quit>Not now</button></div>
+  </div>
+  <div class="hud" hidden><span class="name"></span><div class="row"><button type="button" data-skip>Skip</button><button type="button" data-quit>Stop</button></div><p class="ask" aria-live="polite"></p><button type="button" data-mine hidden>This one is mine</button><div class="dots" aria-hidden="true"></div></div>
+  <div class="card finish" hidden>
+    <h2>Five waves are mine. The last is yours.</h2>
+    <canvas aria-label="The six waves side by side, ending with the one you drew"></canvas>
+    <div class="row"><button type="button" data-hear>Hear your wave</button><button type="button" data-save>Save the picture</button><button type="button" data-again>Play again</button><button type="button" data-quit>Back</button></div>
+  </div>
+</dialog>
+<div class="low" id="low"><span style="white-space:nowrap">Raman Naik</span><div class="where"><p id="where"></p><div class="map"><canvas id="mini" aria-hidden="true"></canvas><div id="stops"></div></div></div></div>
 
 <script>
 {
@@ -254,6 +304,17 @@ const STEPS = [
   { sky: '#2b1030', sea: '#14081a', ink: '#ffe9d9', boat: '#ffd35c', line: '#ffe9d9' },
   { sky: '#fbc926', sea: '#0f6b3c', ink: '#14230f', boat: '#d7263d', line: '#fffbe6' },
   { sky: '#86dfdd', sea: '#06636f', ink: '#04282f', boat: '#e4352b', line: '#fff4e2' },
+];
+/* what the small map calls each step, and what its wave means (only meanings Raman has chosen) */
+const PLACES = [
+  { name: 'A small signal' }, { name: 'Sundargarh' },
+  { year: 2022, name: 'Drop year', meaning: 'Waiting isn’t the same as nothing' },
+  { year: 2023, name: 'Biotechnology', meaning: 'Two interests that hold each other up' },
+  { year: 2024, name: 'Electrical', meaning: 'Leaving something without losing it' },
+  { year: 2025, name: 'Analog', meaning: 'Not understanding, then understanding' },
+  { year: 2026, name: 'Oscillator', meaning: 'Small effort, repeated in rhythm' },
+  { name: 'Hills' }, { name: 'Climate' }, { name: 'Our choices' },
+  { year: 2027, name: 'Open sea', meaning: 'What comes next isn’t drawn yet' },
 ];
 /* tonnes of CO2 equivalent saved per person per year, average values from WRI, October 2025, based on Ivanova et al. 2020 */
 const ACTS = [['Live without a car', 2.1], ['Fly less', 1.27], ['Renewable home power', 1.13], ['Electric or hybrid car', 1.12], ['Eat vegan', .91], ['Walk, cycle, take a bus', .88], ['Eat vegetarian', .52], ['Waste less food', .33]];
@@ -334,15 +395,20 @@ function measure() {
   const small = W < 640; span = clamp(W / 1150, .44, 1.2); Y1 = 8 + Math.min(.33, span * .47); Y0 = 16 - Y1; /* the whole climate record fits the screen */ floor = base = H * (small ? .68 : .67); ampU = small ? -span * .37 : -span * .22; loopU = 6 - span * (small ? .4 : .32); amp = H * (small ? .11 : .145); unit = clamp(W / 1250, .62, 1.1); bx = W * (small ? .36 : .5); stepH = document.querySelector('.step').offsetHeight;
   gaps = [...document.querySelectorAll('.band')].map(b => b.getBoundingClientRect().bottom + scrollY); gx = parseFloat(getComputedStyle($('deep')).paddingLeft) * .5;
   const q = document.querySelector('.sign span').getBoundingClientRect(); signX = q.left; signY = q.bottom + scrollY + 14; signW = q.width;
-  mini.width = mini.clientWidth * dpr; mini.height = 44 * dpr;
+  mini.width = mini.clientWidth * dpr; mini.height = 58 * dpr;
 }
 const worldU = x => U + (x / W - .5) * span, screenX = u => ((u - U) / span + .5) * W;
 
+/* ---------- touch the water and it answers: two small waves run outwards ---------- */
+let pokes = [];
+const poke = (x, t) => { let y = 0; for (const p of pokes) { const a = t - p.t, r = a * 330; y += .34 * Math.exp(-a * 1.5) * Math.exp(-(((Math.abs(x - p.x) - r) / 30) ** 2)); } return y; };
+
 /* ---------- things that live on the line ---------- */
-function kayak(x, y, a, col, ink) {
-  g.save(); g.translate(x, y); g.rotate(a); g.scale(unit, unit); g.lineCap = g.lineJoin = 'round';
+let face = 1, lead = 0;
+function kayak(x, y, a, col, ink, k = unit, stroke = paddle, way = 1) {
+  g.save(); g.translate(x, y); g.rotate(a); g.scale(k * way, k); g.lineCap = g.lineJoin = 'round';
   g.fillStyle = ink; g.beginPath(); g.moveTo(-13, -10); g.quadraticCurveTo(-12, -42, 3, -42); g.quadraticCurveTo(14, -40, 13, -10); g.fill(); ball(5, -55, 10.5, ink);
-  const s = sin(paddle), c = cos(paddle), px = 14, py = -31, L = 47;
+  const s = sin(stroke), c = cos(stroke), px = 14, py = -31, L = 47;
   g.strokeStyle = ink; g.lineWidth = 6; g.beginPath(); g.moveTo(-1, -36); g.lineTo(px - 9 * c, py - 9 * s * .7); g.moveTo(3, -36); g.lineTo(px + 9 * c, py + 9 * s * .7); g.stroke();
   g.lineWidth = 3.5; g.beginPath(); g.moveTo(px - L * c, py - L * s * .72); g.lineTo(px + L * c, py + L * s * .72); g.stroke();
   g.fillStyle = col; for (const d of [-1, 1]) { g.save(); g.translate(px + d * L * c, py + d * L * s * .72); g.rotate(Math.atan2(s * .72, c)); g.beginPath(); g.ellipse(d * 7, 0, 13, 6, 0, 0, TAU); g.fill(); g.restore(); }
@@ -381,7 +447,7 @@ function amplifier(x, y, s, fill, edge, sign) {
 function circuits(t, ink, col, sky) {
   const s = 50 * Math.max(.78, unit);
   if (U < .6) { const x = screenX(ampU); amplifier(x, base, s, '#1c1b2e', '#fff4e2', '#ffc13d');
-    g.globalAlpha = 1 - step(.1, .4, U); g.fillStyle = '#fff4e2'; g.font = `600 ${W < 640 ? 15 : 17}px Hind, sans-serif`; g.textBaseline = 'top'; const y = base + s * 1.15;
+    g.globalAlpha = 1 - step(.1, .4, U); g.fillStyle = '#fff4e2'; g.font = `600 ${W < 640 ? 15 : 17}px Hind, sans-serif`; g.textBaseline = 'top'; const y = base + Math.max(s * 1.15, amp * .74);
     g.textAlign = W < 640 ? 'left' : 'right'; g.fillText(W < 640 ? 'Small in' : 'Small signal in', W < 640 ? 18 : x - s * .75, y); g.textAlign = 'left'; g.fillText(W < 640 ? 'Large out' : 'Large signal out', x + s * (W < 640 ? 1.5 : 1), y + (W < 640 ? 26 : 0)); g.globalAlpha = 1; }
   const w = near(6, U); if (w > .02) { /* an oscillator: the output is fed back to the input */
     const x = screenX(loopU), top = base - s * 1.75, a = x - s * 1.25, b = x + s * 1.45; g.globalAlpha = w; g.strokeStyle = col; g.lineWidth = 4.5; g.lineJoin = 'round'; g.beginPath(); g.moveTo(b, base); g.arcTo(b, top, b - 20, top, 20); g.arcTo(a, top, a, top + 20, 20); g.lineTo(a, base); g.stroke();
@@ -396,8 +462,8 @@ function waterfall(t) {
 }
 function lens(t, sky, sea, ink) { /* the flat year, seen up close */
   const w = near(2, U); if (w < .02) return;
-  const R = Math.min(W * .2, H * .165) * (.6 + .4 * w), x = W * (W < 640 ? .74 : .77), y = base, grow = step(1.72, 2.12, U), root = '#ffe9c9';
-  g.save(); g.globalAlpha = step(0, .5, w); g.lineCap = 'round'; g.strokeStyle = ink; g.lineWidth = R * .17; g.beginPath(); g.moveTo(x + R * .74, y + R * .74); g.lineTo(x + R * 1.22, y + R * 1.22); g.stroke();
+  const R = Math.min(W * .2, H * (H < 760 ? .122 : .15)) * (.6 + .4 * w), x = W * (W < 640 ? .74 : .77), y = base, grow = step(1.72, 2.12, U), root = '#ffe9c9';
+  g.save(); g.globalAlpha = step(0, .5, w); g.lineCap = 'round'; g.strokeStyle = ink; g.lineWidth = R * .17; g.beginPath(); g.moveTo(x + R * .74, y + R * .74); g.lineTo(x + R * 1.1, y + R * 1.1); g.stroke();
   g.beginPath(); g.arc(x, y, R, 0, TAU); g.save(); g.clip(); g.fillStyle = '#f1e6ff'; g.fillRect(x - R, y - R, R * 2, R * 2); g.fillStyle = '#3a2a66'; g.beginPath(); g.moveTo(x - R, y + R); for (let k = 0; k <= 30; k++) g.lineTo(x - R + k / 15 * R, y - R * .02 + R * .035 * sin(k * .9 + U * 14)); g.lineTo(x + R, y + R); g.fill();
   g.strokeStyle = root; g.lineWidth = R * .04; for (const [a, b, l] of [[0, .62, 1], [-.3, .48, .8], [.32, .5, .75], [-.5, .3, .5], [.55, .34, .45]]) { const f = clamp(grow * 1.6 - (1 - l), 0, 1); if (f) { g.beginPath(); g.moveTo(x, y + R * .24); g.quadraticCurveTo(x + a * R * .2, y + R * (.24 + b * .5 * f), x + a * R * f, y + R * (.24 + b * f)); g.stroke(); } }
   const f = step(.35, 1, grow), hy = y + R * .16 - R * .72 * f; g.strokeStyle = '#2f8f57'; g.lineWidth = R * .06; g.beginPath(); g.moveTo(x, y + R * .2); g.quadraticCurveTo(x + R * .1, lerp(y, hy, .5), x, hy); g.stroke();
@@ -432,15 +498,21 @@ function below(t, dive, kx, ky) {
 
 /* ---------- frame ---------- */
 const steps = [...document.querySelectorAll('.step > div')], mini = $('mini'), mg = mini.getContext('2d'), stops = $('stops');
+let told = -1, peek = null;
+function tell(i) { if (i === told) return; told = i; const q = PLACES[i], b = document.createElement('b'); b.textContent = (q.year ? q.year + ', ' : '') + q.name; $('where').replaceChildren(b, ...(q.meaning ? [Object.assign(document.createElement('span'), { textContent: q.meaning })] : [])); }
+let riding = null, drift = 0, heldUntil = 0;
 function frame(ms) {
+  if (riding) { if (riding(ms)) { requestAnimationFrame(frame); return; } riding = null; before = ms; }
   const t = still ? 0 : ms / 1000, dt = Math.min(1, (ms - before) / 1000); before = ms;
   listen(t, dt);
   const goal = clamp(scrollY / stepH, 0, LAST), prev = U, dive = Math.max(0, scrollY - LAST * stepH);
-  U = still || dive > 0 ? goal : U + (goal - U) * (1 - Math.exp(-dt * 5)); if (Math.abs(goal - U) < .0004) U = goal;
-  base = floor + H * (W < 640 ? .12 : .1) * near(9, U); /* make room for the chart */
+  if (still || dive > base + amp) { U = goal; drift = 0; } else if (dive > 0) { U += (goal - U) * (1 - Math.exp(-dt * 6)); drift = 0; } else if (ms < heldUntil) { U += (goal - U) * (1 - Math.exp(-dt * 9)); drift = 0; } /* a hand on the water: stay with it */
+  else { const far = Math.abs(goal - U), top = .52 + 1.5 * Math.max(0, far - 1.1); for (let q = dt; q > 0; q -= .02) { const h = Math.min(.02, q); drift += (clamp((goal - U) * 2.4, -top, top) - drift) * (1 - Math.exp(-h * 5)); U += drift * h; } } /* otherwise paddle there at an easy pace */
+  if (Math.abs(goal - U) < .0004) U = goal;
+  base = floor + H * ((W < 640 ? .12 : .1) * near(9, U) - .04 * near(8, U)); /* make room for the chart */
   speed = lerp(speed, (U - prev) / Math.max(dt, .004), .15); if (!still) paddle += dt * (1.1 + clamp(Math.abs(speed) * 14, 0, 9)) * (speed < -.02 ? -1 : 1);
-  const sky = mixed('sky', U), sea = mixed('sea', U), ink = mixed('ink', U), boat = mixed('boat', U), col = mixed('line', U), root = document.documentElement.style;
-  root.setProperty('--sky', sky); root.setProperty('--ink', ink);
+  const sky = mixed('sky', U), sea = mixed('sea', U), ink = mixed('ink', U), boat = mixed('boat', U), col = mixed('line', U);
+  root.style.setProperty('--sky', sky); root.style.setProperty('--ink', ink);
   g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalAlpha = 1; g.lineCap = g.lineJoin = 'round';
   const wet = step(LAST - .45, LAST - .05, U), grad = () => { const q = g.createLinearGradient(0, 0, 0, H); for (let i = 0; i <= 6; i++) q.addColorStop(i / 6, water(i / 6 * H + dive - base)); return q; };
   let kx = bx, ky = -dive;
@@ -453,7 +525,8 @@ function frame(ms) {
     }
     for (const i of [1, 7]) if (Math.abs(U - i) < 1.25) ridge(i, t);
     birds(1, t, ink); birds(7, t, ink);
-    const pts = []; for (let x = -4; x <= W + 4; x += 2) { const u = worldU(x), y = line(u, t), k = helix(u); pts.push([x, base - amp * y, k, k > 0 ? base - amp * lerp(y, .5 * sin(u * 10.5 + t * .45 + 2.75), k) : 0]); }
+    pokes = pokes.filter(p => t - p.t < 3.2); const real = 1 - near(8, U); /* the climate record is data, so nobody can disturb it */
+    const pts = []; for (let x = -4; x <= W + 4; x += 2) { const u = worldU(x), y = line(u, t) + real * poke(x, t), k = helix(u); pts.push([x, base - amp * y, k, k > 0 ? base - amp * lerp(y, .5 * sin(u * 10.5 + t * .45 + 2.75), k) : 0]); }
     for (const i of [1, 7]) if (Math.abs(U - i) < 1.25) trees(i, t);
     g.beginPath(); g.moveTo(-4, H + dive); for (const [x, y, k] of pts) g.lineTo(x, lerp(y, base + amp * 1.25, step(0, 1, k))); g.lineTo(W + 4, H + dive); g.closePath(); g.fillStyle = sea; g.fill();
     if (wet > 0) { g.save(); g.clip(); g.translate(0, dive); g.globalAlpha = wet; g.fillStyle = grad(); g.fillRect(0, 0, W, H); g.restore(); }
@@ -468,8 +541,9 @@ function frame(ms) {
     waterfall(t);
     g.strokeStyle = col; g.lineWidth = 6.5 * Math.max(.8, unit); g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke();
     circuits(t, ink, col, sky); lens(t, sky, sea, ink);
-    const hw = 46 * unit, avg = c => { let q = 0; for (let i = -4; i <= 4; i++) q += line(worldU(c + i * hw / 6), t); return base - amp * q / 9; }, yl = avg(bx - hw), yr = avg(bx + hw);
-    ky = (yl + yr) / 2 - 3 - dive; kayak(bx, ky + dive, clamp(Math.atan2(yr - yl, hw * 2) * .8, -.42, .42), boat, ink); g.restore();
+    const hw = 46 * unit, avg = c => { let q = 0; for (let i = -4; i <= 4; i++) q += line(worldU(c + i * hw / 6), t) + real * poke(c + i * hw / 6, t); return base - amp * q / 9; };
+    lead += (clamp(speed * .5, -1, 1) * W * .13 * (1 - clamp(dive / 60, 0, 1)) - lead) * Math.min(1, dt * 4); face += ((speed < -.06 ? -1 : speed > .02 ? 1 : Math.sign(face) || 1) - face) * Math.min(1, dt * 9); kx = bx + lead;
+    const yl = avg(kx - hw), yr = avg(kx + hw); ky = (yl + yr) / 2 - 3 - dive; kayak(kx, ky + dive, clamp(Math.atan2(yr - yl, hw * 2) * .8, -.42, .42), boat, ink, unit, paddle, Math.abs(face) < .15 ? .15 * (Math.sign(face) || 1) : face); g.restore();
   } else { g.fillStyle = grad(); g.fillRect(0, 0, W, H); }
   if (dive > 0) below(t, dive, kx, ky);
 
@@ -477,11 +551,59 @@ function frame(ms) {
   $('head').style.transform = $('low').style.transform = `translateY(${-dive}px)`; $('low').style.opacity = 1 - clamp(dive / (H * .12), 0, 1); $('head').style.visibility = $('low').style.visibility = dive < H ? 'visible' : 'hidden';
 
   /* the whole journey again, small */
-  const mw = mini.clientWidth; mg.setTransform(dpr, 0, 0, dpr, 0, 0); mg.clearRect(0, 0, mw, 44); mg.lineCap = mg.lineJoin = 'round'; const my = u => 22 - 11 * line(u, 0), mx = u => 8 + (u + .5) / (LAST + 1) * (mw - 16);
+  const mw = mini.clientWidth, cell = (mw - 16) / (LAST + 1), at = clamp(Math.round(U), 0, LAST); mg.setTransform(dpr, 0, 0, dpr, 0, 0); mg.clearRect(0, 0, mw, 58); mg.lineCap = mg.lineJoin = 'round'; const my = u => 20 - 11 * line(u, 0), mx = u => 8 + (u + .5) * cell;
   mg.strokeStyle = '#fff4e2'; for (const [to, a] of [[LAST + .5, .4], [U, 1]]) { mg.globalAlpha = a; mg.lineWidth = 2; mg.beginPath(); for (let u = -.5; u <= to; u += .012) mg.lineTo(mx(u), my(u)); mg.stroke(); }
+  mg.textAlign = 'center'; mg.textBaseline = 'alphabetic'; PLACES.forEach((q, i) => { if (!q.year) return; mg.globalAlpha = i === at ? 1 : .62; mg.fillStyle = i === at ? '#ffc13d' : '#fff4e2'; mg.font = `${i === at ? 600 : 500} ${cell < 29 ? 12.5 : 13}px Hind, sans-serif`; mg.fillText(cell < 29 ? '’' + (q.year % 100) : q.year, mx(i), 53); });
   mg.globalAlpha = 1; mg.fillStyle = '#ffb01f'; mg.beginPath(); mg.arc(mx(U), my(U), 6, 0, TAU); mg.fill();
+  tell(peek ?? at);
   requestAnimationFrame(frame);
 }
+
+/* ---------- moving sideways: trackpad, swipe, drag on the water, arrow keys ---------- */
+const root = document.documentElement, inStory = () => scrollY <= LAST * stepH + 2 && !document.querySelector('dialog[open]'); let rest = 0, wake = 0;
+function glide(y) { /* snapping would fight a slow sideways move, so it waits until the hand is still */
+  heldUntil = performance.now() + 300; root.style.scrollSnapType = 'none'; scrollTo(0, clamp(y, 0, LAST * stepH)); clearTimeout(rest); clearTimeout(wake);
+  rest = setTimeout(() => { if (inStory()) scrollTo({ top: Math.round(scrollY / stepH) * stepH, behavior: still ? 'auto' : 'smooth' }); wake = setTimeout(() => { root.style.scrollSnapType = ''; }, 900); }, 260);
+}
+addEventListener('wheel', e => { if (!inStory() || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); glide(scrollY + e.deltaX * (e.deltaMode ? 30 : 1) * 1.1); }, { passive: false });
+const wet0 = (e, tgt) => inStory() && e.clientY > base - amp * 1.5 && !tgt.closest('button, a, .map');
+let hand = null;
+addEventListener('pointerdown', e => {
+  if (!inStory() || e.button || e.target.closest('button, a, .map, dialog')) return;
+  if (wet0(e, e.target) && !still) pokes = [...pokes.slice(-4), { x: e.clientX, t: performance.now() / 1000 }];
+  if (e.pointerType === 'touch' || wet0(e, e.target)) hand = { x: e.clientX, y: e.clientY, from: scrollY, on: false };
+});
+addEventListener('pointermove', e => {
+  if (!hand) return; const dx = e.clientX - hand.x; if (!hand.on) { if (Math.abs(dx) < 9 || Math.abs(dx) < Math.abs(e.clientY - hand.y)) return; hand.on = true; document.body.classList.add('grabbing'); }
+  glide(hand.from - dx / (W * (W < 640 ? .75 : .5)) * stepH);
+});
+for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { hand = null; document.body.classList.remove('grabbing'); });
+addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1, ' ': e.shiftKey ? -1 : 1, PageDown: 1, PageUp: -1 }[e.key]; if (!d || (e.key === ' ' && e.target.closest?.('button, a')) || (d > 0 && scrollY > (LAST - .5) * stepH) || !inStory() || e.altKey || e.ctrlKey || e.metaKey) return; e.preventDefault(); scrollTo({ top: clamp(Math.round(scrollY / stepH) + d, 0, LAST) * stepH, behavior: still ? 'auto' : 'smooth' }); });
+
+/* ---------- fluid journeys: one long eased movement instead of a jump ---------- */
+let trip = 0; const halt = () => { if (trip) { cancelAnimationFrame(trip); trip = 0; root.style.scrollSnapType = ''; } };
+function travel(y, secs, done) {
+  halt(); clearTimeout(rest); clearTimeout(wake); const from = scrollY, t0 = performance.now(); root.style.scrollSnapType = 'none';
+  const move = now => { const k = clamp((now - t0) / 1000 / secs, 0, 1); scrollTo(0, from + (y - from) * k * k * k * (k * (6 * k - 15) + 10)); if (k < 1) trip = requestAnimationFrame(move); else { trip = 0; root.style.scrollSnapType = ''; done?.(); } }; trip = requestAnimationFrame(move);
+}
+for (const n of ['wheel', 'touchstart', 'keydown']) addEventListener(n, halt, { passive: true }); /* the visitor's hand always wins */
+const fluid = (change, how) => { if (still || !document.startViewTransition) return change(); if (how) root.classList.add(how); document.startViewTransition(change).finished.finally(() => { if (how) root.classList.remove(how); }); };
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'), to = a && document.querySelector(a.getAttribute('href')); if (!to || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault();
+  const y = to.getBoundingClientRect().top + scrollY, arrive = () => { history.pushState(null, '', a.getAttribute('href')); to.tabIndex = -1; to.style.outline = 'none'; to.focus({ preventScroll: true }); };
+  if (still) { scrollTo(0, y); arrive(); }
+  else if (scrollY < (LAST - .5) * stepH) fluid(() => { root.style.scrollSnapType = 'none'; scrollTo(0, y); arrive(); root.style.scrollSnapType = ''; }, 'rising'); /* skipping the story: the water comes up to meet you */
+  else { if (scrollY < LAST * stepH + 40) pokes = [...pokes.slice(-4), { x: bx, t: performance.now() / 1000 }]; travel(y, clamp(1 + Math.abs(y - scrollY) / H * 1.3, 1.3, 3.4), arrive); }
+});
+
+/* ---------- the game ---------- */
+document.querySelectorAll('[data-ride]').forEach(b => b.addEventListener('click', async () => {
+  const { play } = await import('./play.js'); if ($('ride').open) return; halt();
+  fluid(() => {
+  $('head').hidden = $('low').hidden = true; $('story').style.visibility = 'hidden'; steps.forEach(s => { s.style.visibility = 'hidden'; }); root.style.overflow = 'hidden';
+  riding = play({ g, kayak, ball, mixed, places: PLACES, box: $('ride'), onClose() { $('head').hidden = $('low').hidden = false; $('story').style.visibility = root.style.overflow = ''; } });
+  });
+}));
 
 /* ---------- small pieces ---------- */
 let lastY = null;
@@ -490,7 +612,7 @@ for (let i = 0; i < heardAt.length; i++) heardAt[i] = .8 * sin(i / 60 * 3.4); /*
 ACTS.forEach(([name, v]) => { const li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('i'); a.textContent = name; b.textContent = v.toFixed(1); b.style.setProperty('--v', v); li.append(a, b); $('bars').append(li); });
 document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => $(b.dataset.open).showModal()));
 document.querySelectorAll('dialog.info').forEach(d => d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); }));
-steps.forEach((el, i) => { const b = document.createElement('button'); b.setAttribute('aria-label', el.querySelector('h1, h2').textContent); b.title = b.getAttribute('aria-label'); b.addEventListener('click', () => scrollTo({ top: i * stepH, behavior: still ? 'auto' : 'smooth' })); stops.append(b); });
+steps.forEach((el, i) => { const b = document.createElement('button'); b.setAttribute('aria-label', el.querySelector('h1, h2').textContent); b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') peek = i; }); b.addEventListener('pointerleave', () => { peek = null; }); b.addEventListener('click', () => scrollTo({ top: i * stepH, behavior: still ? 'auto' : 'smooth' })); stops.append(b); });
 function takeDown(i) { const q = SHELF[i], h = document.createElement('h3'), s = document.createElement('span'), p = document.createElement('p'); h.textContent = q.name; s.className = 'state'; s.textContent = `${q.by}. ${q.state}`; p.textContent = q.note; $('book').replaceChildren(h, s, p); [...$('shelf').children].forEach((b, j) => b.setAttribute('aria-pressed', i === j)); }
 SHELF.forEach((q, i) => { const b = document.createElement('button'); b.textContent = q.name; b.style.cssText = `background:${q.c};color:${q.t};width:${q.w}px;height:${q.h}px`; b.addEventListener('click', () => takeDown(i)); $('shelf').append(b); });
 takeDown(0);
