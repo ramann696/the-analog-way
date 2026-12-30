@@ -56,6 +56,13 @@ export function parse(source, sizes = {}) {
   return { meta, nodes, words, todo };
 }
 
+/* turning the phone reflows the text: stay on the paragraph the reader was on */
+{
+  let width = document.documentElement.clientWidth, el = null, top = 0; const turned = () => Math.abs(document.documentElement.clientWidth - width) > 40; /* a scrollbar coming or going is not a turn */
+  addEventListener('scroll', () => { if (turned()) return; el = null; for (const n of document.querySelectorAll('#post > *')) { const t = n.getBoundingClientRect().top; if (t > innerHeight * .4) break; el = n; top = t / innerHeight; } }, { passive: true });
+  addEventListener('resize', () => { if (!turned()) return; width = document.documentElement.clientWidth; if (el) scrollTo(0, el.getBoundingClientRect().top + scrollY - top * innerHeight); });
+}
+
 export async function load(url, sizesUrl) {
   const [r, s] = await Promise.all([fetch(url, { cache: 'no-cache' }), sizesUrl ? fetch(sizesUrl).catch(() => null) : null]);
   if (!r.ok) throw new Error(`${url}: ${r.status}`);

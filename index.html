@@ -133,6 +133,15 @@
     #deep { padding-left: calc(var(--gutter) + 1.5rem); }
   }
   @media (min-width: 640px) and (max-width: 720px) { .acts { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 1.4rem; } }
+  /* a phone held sideways: words in a shallow band on top, the small map and its caption side by side below */
+  @media (max-height: 520px) and (min-width: 560px) {
+    header { height: 52px; } .step > div { top: 57px; }
+    .step h1, .step h2, .step .acts h2 { font-size: 1.7rem; max-width: none; margin-bottom: .3rem; } .step p { font-size: .9375rem; line-height: 1.32; max-width: 62ch; }
+    .step .more, .step .dive, .go .more { margin-top: .5rem; min-height: 44px; } .acts { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: 1.4rem; }
+    .bars { gap: 3px; } .bars li { font-size: .875rem; grid-template-columns: minmax(0, 10rem) minmax(0, 1fr); } .bars i::before { height: 13px; } .acts .note { font-size: .8125rem; margin-top: .25rem; }
+    .low { bottom: .35rem; } .where { width: auto; display: flex; align-items: center; gap: 1rem; } .where p { font-size: .875rem; max-width: 15rem; min-height: 0; } .where .map { width: min(300px, 38vw); flex: none; }
+    .ride .hud { padding-block: .7rem; } .ride .ask { font-size: 1.6rem; max-width: 30ch; } .ride .dots { top: calc(100dvh - 1.5rem); } .ride .card { padding: 1.1rem 1.4rem; } .ride .card h2 { font-size: 1.7rem; margin-bottom: .4rem; } .ride .finish canvas { margin-block: .6rem; max-height: 38dvh; object-fit: contain; } .ride .row { margin-top: .8rem; }
+  }
   @media (max-width: 639px) and (max-height: 760px) { .acts p:not(.note) { display: none; } }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
@@ -391,9 +400,23 @@ const BODY = [
 /* ---------- geometry ---------- */
 let ampU = -.2, loopU = 5.6, floor = 0, W, H, dpr, base, amp, unit, bx, stepH = 1, gaps = [], gx = 20, signX = 0, signY = 0, signW = 0, U = 0, before = 0, paddle = 0, speed = 0;
 const fit = (c, w, h) => { w = Math.round(w); h = Math.round(h); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } }; /* resizing wipes a canvas, so only when it must */
+/* where the visitor is, in words rather than pixels, so turning the phone does not lose their place */
+let place = null, seenW = 0, seenStep = 0;
+function remember() {
+  if (document.documentElement.clientWidth !== seenW || document.querySelector('.step').offsetHeight !== seenStep) return; /* mid-turn: these pixels mean nothing yet */
+  const y = scrollY, end = LAST * seenStep, last = $('open').offsetHeight; if (y <= end) { place = { u: y / seenStep }; return; } if (y < end + last) { place = { d: (y - end) / last }; return; }
+  let el = $('deep'), top = -1e9; for (const q of document.querySelectorAll('#deep > nav, .band > *, .work > *, .essays > li, .out > *')) { const t = q.getBoundingClientRect().top; if (t <= innerHeight * .4 && t > top) { top = t; el = q; } }
+  place = { el, at: top / innerHeight };
+}
+function restore() {
+  const w = document.documentElement.clientWidth, h = document.querySelector('.step').offsetHeight; if ((w === seenW && h === seenStep) || document.querySelector('dialog.ride[open]')) return; /* turned during the game: put right when it closes */ const first = !seenW; seenW = w; seenStep = h; if (first || !place) return;
+  scrollTo(0, 'u' in place ? place.u * h : 'd' in place ? LAST * h + place.d * $('open').offsetHeight : place.el.getBoundingClientRect().top + scrollY - place.at * innerHeight);
+}
+addEventListener('scroll', remember, { passive: true });
 function measure() {
+  restore();
   dpr = Math.min(2, devicePixelRatio || 1); W = document.documentElement.clientWidth; H = innerHeight; fit(cv, W * dpr, H * dpr);
-  const small = W < 640; span = clamp(W / 1150, .44, 1.2); Y1 = 8 + Math.min(.33, span * .47); Y0 = 16 - Y1; /* the whole climate record fits the screen */ floor = base = H * (small ? .68 : .67); ampU = small ? -span * .37 : -span * .22; loopU = 6 - span * (small ? .4 : .32); amp = H * (small ? .11 : .145); unit = clamp(W / 1250, .62, 1.1); bx = W * (small ? .36 : .5); stepH = document.querySelector('.step').offsetHeight || 1; /* a page opened in the background can have no size yet */
+  const small = W < 640, low = H < 520 && !small; /* a phone held sideways */ span = clamp(W / 1150, .44, 1.2); Y1 = 8 + Math.min(.33, span * .47); Y0 = 16 - Y1; /* the whole climate record fits the screen */ floor = base = H * (small ? .68 : .67); ampU = small ? -span * .37 : -span * .22; loopU = 6 - span * (small ? .4 : .32); amp = H * (small ? .11 : low ? .115 : .145); unit = clamp(W / 1250, .62, 1.1); bx = W * (small ? .36 : .5); stepH = document.querySelector('.step').offsetHeight || 1; /* a page opened in the background can have no size yet */
   gaps = [...document.querySelectorAll('.band')].map(b => b.getBoundingClientRect().bottom + scrollY); gx = parseFloat(getComputedStyle($('deep')).paddingLeft) * .5;
   const q = document.querySelector('.sign span').getBoundingClientRect(); signX = q.left; signY = q.bottom + scrollY + 14; signW = q.width;
   fit(mini, mini.clientWidth * dpr, 58 * dpr);
@@ -448,7 +471,7 @@ function amplifier(x, y, s, fill, edge, sign) {
 function circuits(t, ink, col, sky) {
   const s = 50 * Math.max(.78, unit);
   if (U < .6) { const x = screenX(ampU); amplifier(x, base, s, '#1c1b2e', '#fff4e2', '#ffc13d');
-    g.globalAlpha = 1 - step(.1, .4, U); g.fillStyle = '#fff4e2'; g.font = `600 ${W < 640 ? 15 : 17}px Hind, sans-serif`; g.textBaseline = 'top'; const y = base + Math.max(s * 1.15, amp * .74);
+    g.globalAlpha = 1 - step(.1, .4, U); if (H < 520) g.globalAlpha = 0; g.fillStyle = '#fff4e2'; g.font = `600 ${W < 640 ? 15 : 17}px Hind, sans-serif`; g.textBaseline = 'top'; const y = base + Math.max(s * 1.15, amp * .74);
     g.textAlign = W < 640 ? 'left' : 'right'; g.fillText(W < 640 ? 'Small in' : 'Small signal in', W < 640 ? 18 : x - s * .75, y); g.textAlign = 'left'; g.fillText(W < 640 ? 'Large out' : 'Large signal out', x + s * (W < 640 ? 1.5 : 1), y + (W < 640 ? 26 : 0)); g.globalAlpha = 1; }
   const w = near(6, U); if (w > .02) { /* an oscillator: the output is fed back to the input */
     const x = screenX(loopU), top = base - s * 1.75, a = x - s * 1.25, b = x + s * 1.45; g.globalAlpha = w; g.strokeStyle = col; g.lineWidth = 4.5; g.lineJoin = 'round'; g.beginPath(); g.moveTo(b, base); g.arcTo(b, top, b - 20, top, 20); g.arcTo(a, top, a, top + 20, 20); g.lineTo(a, base); g.stroke();
@@ -600,7 +623,7 @@ document.querySelectorAll('[data-ride]').forEach(b => b.addEventListener('click'
   const { play } = await import('./play.js'); if ($('ride').open) return; halt();
   fluid(() => {
   $('head').hidden = $('low').hidden = true; $('story').style.visibility = 'hidden'; steps.forEach(s => { s.style.visibility = 'hidden'; }); root.style.overflow = 'hidden';
-  riding = play({ g, kayak, ball, mixed, places: PLACES, box: $('ride'), onClose() { $('head').hidden = $('low').hidden = false; $('story').style.visibility = root.style.overflow = ''; } });
+  riding = play({ g, kayak, ball, mixed, places: PLACES, box: $('ride'), onClose() { $('head').hidden = $('low').hidden = false; $('story').style.visibility = root.style.overflow = ''; measure(); } });
   });
 }));
 
